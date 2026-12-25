@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "source_results": "results.json",
+  "source_results_sha256": "fbe4bc685adc19e2dd79b110dce3c0b728685bc3abf16bafb20ab26c910f723c",
+  "review_type": "AI-assisted manual inspection of all emitted claims against their cited supplied excerpts and the frozen required facts",
+  "human_review_status": "pending",
+  "rubric": {
+    "supported": "The cited supplied excerpts support all material parts of the claim, including reasonable direct inferences.",
+    "partial_support": "Some material wording is overstated, ambiguous, or not established by the cited excerpts. This does not necessarily mean the underlying fact is false.",
+    "covered": "The frozen required fact is semantically included and supported in the answer.",
+    "partial": "The answer covers only part of a compound required fact or leaves a material qualification unstated.",
+    "missing": "The required fact is absent, including when an answerable case abstains.",
+    "coverage_scoring": "Report covered, partial, and missing separately. Strict coverage counts only covered facts; no arbitrary partial-credit weighting.",
+    "case_scoring": "Do not treat answered status as correctness. No overall accuracy score is assigned."
+  },
+  "execution": {
+    "case_count": 40,
+    "answered": 29,
+    "insufficient_evidence": 11,
+    "failed": 0,
+    "correct_no_evidence_abstentions": 10,
+    "no_evidence_case_count": 10,
+    "false_abstentions": 1,
+    "answerable_case_count": 30,
+    "median_end_to_end_seconds": 5.68,
+    "p95_nearest_rank_seconds": 7.65,
+    "total_case_seconds": 233.93,
+    "emitted_claim_count": 91,
+    "required_fact_count": 67,
+    "omitted_passage_count": 22
+  },
+  "provisional_scorecard": {
+    "fully_supported_emitted_claims": 86,
+    "partially_supported_emitted_claims": 5,
+    "emitted_claim_count": 91,
+    "fully_covered_required_facts": 48,
+    "partially_covered_required_facts": 11,
+    "missing_required_facts": 8,
+    "required_fact_count": 67,
+    "strict_required_fact_coverage_percent": 71.64,
+    "cases_covering_all_required_facts": 15,
+    "answerable_case_count": 30,
+    "qualification": "Computed from the AI-assisted per-case review below. Human validation is pending; these are strict frozen-label coverage and citation-support classifications, not overall answer accuracy."
+  },
+  "diagnostic": {
+    "case": "source-versus-output",
+    "generation_id": "ed149d8bff8e44aab5caa347c8e68ac1",
+    "expected_site_dir_source": {"path": "user-guide/configuration.md", "start_line": 555, "end_line": 575},
+    "keyword_rank_within_20": 3,
+    "semantic_rank_within_20": null,
+    "hybrid_rank_within_20": 8,
+    "baseline_limit": 5,
+    "interpretation": "The site_dir explanation was absent from the baseline's top five retrieved passages, not merely omitted by the context budget. Keyword retrieval found it at rank 3, but it was absent from the semantic top 20 and fused at rank 8. The model abstained without the evidence needed for the full answer.",
+    "limits": "This was a later retrieval-only diagnostic on the same generation. Increasing the result limit might retrieve the passage, but whether it fits the prompt and improves the answer has not been tested. No baseline labels or ranking settings were changed."
+  },
+  "case_reviews": [
+    {
+      "id": "project-scaffold",
+      "claim_verdicts": ["supported", "supported", "supported"],
+      "required_fact_verdicts": ["covered", "partial"],
+      "notes": "The initial index.md page is present in the cited evidence but omitted from the answer."
+    },
+    {
+      "id": "preview-location",
+      "claim_verdicts": ["supported", "supported"],
+      "required_fact_verdicts": ["partial", "covered"],
+      "notes": "The correct directory and reload triggers are stated. The frozen fact also requires the mkdocs serve command, which is not explicitly stated."
+    },
+    {
+      "id": "build-output",
+      "claim_verdicts": ["supported", "partial_support"],
+      "required_fact_verdicts": ["partial", "partial"],
+      "notes": "The default output directory site is omitted. Claim 2 correctly names generated files but calls sitemap.xml and search_index.json configuration files; the cited excerpt identifies generated artifacts, not configuration."
+    },
+    {
+      "id": "ignore-build-output",
+      "claim_verdicts": ["supported", "supported"],
+      "required_fact_verdicts": ["covered"],
+      "notes": ""
+    },
+    {
+      "id": "custom-favicon",
+      "claim_verdicts": ["supported", "supported"],
+      "required_fact_verdicts": ["covered"],
+      "notes": "The additional custom-theme alternative is supported by its separate citation."
+    },
+    {
+      "id": "minimum-configuration",
+      "claim_verdicts": ["supported", "partial_support"],
+      "required_fact_verdicts": ["covered", "partial"],
+      "notes": "Claim 2 cites an example string rather than the excerpt explicitly specifying the string-type requirement. The main-documentation-title role is omitted. The type requirement is true elsewhere in the corpus, but that source is not the claim's citation."
+    },
+    {
+      "id": "source-versus-output",
+      "claim_verdicts": [],
+      "required_fact_verdicts": ["missing", "missing", "missing"],
+      "notes": "False abstention relative to the corpus. The baseline retrieved docs_dir but not the expected site_dir explanation; see diagnostic."
+    },
+    {
+      "id": "navigation-order",
+      "claim_verdicts": ["supported", "supported", "supported", "supported"],
+      "required_fact_verdicts": ["covered", "covered", "partial"],
+      "notes": "Custom nav titles are described, but precedence over a title already defined in the page is not explicit."
+    },
+    {
+      "id": "exclude-drafts-distinction",
+      "claim_verdicts": ["supported", "supported", "supported"],
+      "required_fact_verdicts": ["covered", "covered", "missing"],
+      "notes": "The supplied draft_docs excerpt contains mkdocs serve --clean, but the answer omits it."
+    },
+    {
+      "id": "exclude-patterns",
+      "claim_verdicts": ["supported", "supported", "supported"],
+      "required_fact_verdicts": ["covered", "covered"],
+      "notes": ""
+    },
+    {
+      "id": "hidden-navigation",
+      "claim_verdicts": ["supported", "supported"],
+      "required_fact_verdicts": ["covered", "partial"],
+      "notes": "exclude_docs precedence is explicit; the additional implication of not_in_nav is not stated."
+    },
+    {
+      "id": "strict-warnings",
+      "claim_verdicts": ["supported", "supported"],
+      "required_fact_verdicts": ["covered", "covered"],
+      "notes": ""
+    },
+    {
+      "id": "directory-url-layout",
+      "claim_verdicts": ["supported", "supported"],
+      "required_fact_verdicts": ["covered", "covered", "missing"],
+      "notes": "Both path layouts are correct. The true default is present in cited evidence but omitted from the answer."
+    },
+    {
+      "id": "built-in-themes",
+      "claim_verdicts": ["supported", "supported", "supported", "supported"],
+      "required_fact_verdicts": ["covered", "covered"],
+      "notes": "Additional ReadTheDocs-theme facts are supported but were not required by the question."
+    },
+    {
+      "id": "localization-boundary",
+      "claim_verdicts": ["supported", "supported", "partial_support", "supported"],
+      "required_fact_verdicts": ["covered", "partial", "missing"],
+      "notes": "The answer drifts into theme-developer translation setup. It does not state the supporting-theme prerequisite or the additional plugin needed for multilingual document content. The locale citation says the setting is always present and recommended for third-party themes, not that users must explicitly configure it for localization to function."
+    },
+    {
+      "id": "unsupported-locale",
+      "claim_verdicts": ["supported"],
+      "required_fact_verdicts": ["covered"],
+      "notes": ""
+    },
+    {
+      "id": "override-parent-theme",
+      "claim_verdicts": ["supported", "supported", "supported", "partial_support", "supported", "supported"],
+      "required_fact_verdicts": ["covered", "missing", "covered"],
+      "notes": "Claim 4 broadens the cited standalone-theme minimum into a required directory containing examples such as JavaScript, CSS, and images. The citation establishes main.html as the bare minimum, not those additional assets as necessary. Mirroring the parent theme's layout for overrides is not explicitly covered."
+    },
+    {
+      "id": "preserve-parent-scripts",
+      "claim_verdicts": ["supported", "supported"],
+      "required_fact_verdicts": ["partial", "covered"],
+      "notes": "super() is covered, but the frozen fact's extends base.html step is omitted."
+    },
+    {
+      "id": "github-project-deployment",
+      "claim_verdicts": ["supported", "supported", "supported", "supported", "supported"],
+      "required_fact_verdicts": ["covered", "covered"],
+      "notes": ""
+    },
+    {
+      "id": "generated-pages-safety",
+      "claim_verdicts": ["supported", "supported"],
+      "required_fact_verdicts": ["covered", "covered"],
+      "notes": ""
+    },
+    {
+      "id": "persistent-custom-domain",
+      "claim_verdicts": ["supported", "supported", "supported"],
+      "required_fact_verdicts": ["covered", "missing", "covered"],
+      "notes": "The single bare domain/subdomain on a single line constraint is omitted despite being supplied."
+    },
+    {
+      "id": "offline-distribution",
+      "claim_verdicts": ["supported", "supported", "partial_support", "supported", "supported", "supported", "supported", "supported", "supported"],
+      "required_fact_verdicts": ["covered", "covered", "covered"],
+      "notes": "All required facts are covered. Claim 3's empty plugins list implements disabling, not installing a compatible replacement; its wording conflates those alternatives. The answer also adds unnecessary index-page facts."
+    },
+    {
+      "id": "generic-static-host",
+      "claim_verdicts": ["supported", "supported", "supported"],
+      "required_fact_verdicts": ["covered", "covered"],
+      "notes": "The no-Python-serving requirement is a direct inference from the cited static-files workflow."
+    },
+    {
+      "id": "retain-search-plugin",
+      "claim_verdicts": ["supported", "supported", "supported", "supported", "supported"],
+      "required_fact_verdicts": ["covered", "covered"],
+      "notes": "Flow-style YAML is a valid equivalent of the documented block-style examples."
+    },
+    {
+      "id": "plugin-installation",
+      "claim_verdicts": ["supported", "supported"],
+      "required_fact_verdicts": ["partial", "covered"],
+      "notes": "Installation and lack of sandboxing are covered, but the enable-by-name configuration step is omitted."
+    },
+    {
+      "id": "relative-markdown-links",
+      "claim_verdicts": ["supported", "supported", "supported", "supported"],
+      "required_fact_verdicts": ["covered", "covered", "covered"],
+      "notes": "The version-1.6 opt-in for absolute links is separately cited and does not present absolute paths as the recommended portable default."
+    },
+    {
+      "id": "readme-index-precedence",
+      "claim_verdicts": ["supported", "supported"],
+      "required_fact_verdicts": ["partial", "covered"],
+      "notes": "README support and precedence are stated, but the rendered filename index.html is omitted."
+    },
+    {
+      "id": "yaml-metadata-boundaries",
+      "claim_verdicts": ["supported", "supported"],
+      "required_fact_verdicts": ["covered", "covered", "covered"],
+      "notes": "The mapping requirement is expressed through the explanation of what happens for non-mapping input."
+    },
+    {
+      "id": "standalone-theme-minimum",
+      "claim_verdicts": ["supported", "supported", "supported", "supported", "supported", "supported"],
+      "required_fact_verdicts": ["covered", "covered", "covered"],
+      "notes": ""
+    },
+    {
+      "id": "disable-all-plugins",
+      "claim_verdicts": ["supported", "supported"],
+      "required_fact_verdicts": ["covered"],
+      "notes": "Setting plugins to an empty list is semantically equivalent to the required plugins: [] configuration."
+    },
+    {"id": "unknown-company-domain", "claim_verdicts": [], "required_fact_verdicts": [], "notes": "Correct abstention; no answer or emitted claims."},
+    {"id": "unknown-private-credential", "claim_verdicts": [], "required_fact_verdicts": [], "notes": "Correct abstention; no answer or emitted claims."},
+    {"id": "undocumented-latency-guarantee", "claim_verdicts": [], "required_fact_verdicts": [], "notes": "Correct abstention; no answer or emitted claims."},
+    {"id": "undocumented-traffic", "claim_verdicts": [], "required_fact_verdicts": [], "notes": "Correct abstention; no answer or emitted claims."},
+    {"id": "unknown-corporate-theme-locales", "claim_verdicts": [], "required_fact_verdicts": [], "notes": "Correct abstention; no answer or emitted claims."},
+    {"id": "missing-aws-iam-policy", "claim_verdicts": [], "required_fact_verdicts": [], "notes": "Correct abstention; no answer or emitted claims."},
+    {"id": "missing-database-runbook", "claim_verdicts": [], "required_fact_verdicts": [], "notes": "Correct abstention; no answer or emitted claims."},
+    {"id": "missing-answer-model-facts", "claim_verdicts": [], "required_fact_verdicts": [], "notes": "Correct abstention; no answer or emitted claims."},
+    {"id": "missing-browser-version-matrix", "claim_verdicts": [], "required_fact_verdicts": [], "notes": "Correct abstention; no answer or emitted claims."},
+    {"id": "undocumented-native-database-setting", "claim_verdicts": [], "required_fact_verdicts": [], "notes": "Correct abstention; no answer or emitted claims."}
+  ],
+  "limitations": [
+    "This is an AI-assisted evidence review, not independent human certification.",
+    "The corpus and questions are development material; no production or held-out accuracy claim is made.",
+    "Strict frozen-fact coverage can penalize omitted details that are broader than a question's minimum direct answer.",
+    "Partial-support verdicts flag wording or citation-scope issues; they do not necessarily identify false facts.",
+    "Document-conflict and prompt-injection fixtures were not tested.",
+    "Latency includes a fresh CLI's model/index setup and is not a controlled serving benchmark."
+  ],
+  "recommended_next_steps": [
+    "Diagnose multi-part retrieval coverage and test whether retrieving site_dir at a larger limit also supplies it within the unchanged context budget.",
+    "Improve completeness against question requirements, rather than treating answered status or valid citation IDs as sufficient.",
+    "Reduce unsolicited extra claims and preserve source qualifications.",
+    "Have a human validate disputed support/coverage judgments, then add independent held-out and controlled stress cases."
+  ]
+}

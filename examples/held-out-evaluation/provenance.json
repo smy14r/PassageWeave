@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/fastapi/typer",
+  "revision": "22c3b597b15ea3d154108adaff709ac3de299fcb",
+  "committed_at": "2026-12-19T13:40:36Z",
+  "retrieved_on": "2026-12-24",
+  "license": "MIT",
+  "license_file": "LICENSE.txt",
+  "license_sha256": "58992cebcf8dfb6e40c4e2112ed12126c243666dca3912a3d78b7ecac4859d49",
+  "selection": "Eight original Markdown pages covering argument and option requiredness, help, prompts, commands, callbacks, and context. Paths are relative to upstream docs/. Source bytes are unchanged; referenced docs_src snippets and linked pages are not imported or expanded.",
+  "upstream_git_blobs": {
+    "LICENSE": "a7694736cf37716aafec14b24aa8d6316ebe07a3",
+    "docs/tutorial/arguments/help.md": "d81e2fd5569f3fef371cad57b5fd10492f9ec0c7",
+    "docs/tutorial/arguments/optional.md": "1d8ba5519829dc628372400271ea8ef868fff985",
+    "docs/tutorial/commands/context.md": "7ecc5d84ae829ffdb12538b4e60db14cf992a40e",
+    "docs/tutorial/commands/index.md": "503d8ca8bbb4c241c4997d1d6d6cbfca0e92c967",
+    "docs/tutorial/commands/one-or-multiple.md": "8985967cae439d0cdb61665560a5e68d472c9b25",
+    "docs/tutorial/options/help.md": "61f157b4fd59491bf4267b7cb30a746f262925d0",
+    "docs/tutorial/options/prompt.md": "9940807c1003601e430a0dc1e83bca9af8bd3ec2",
+    "docs/tutorial/options/required.md": "73ca6dda6fbee9987483f328cd714ac21b5fb1a8"
+  }
+}

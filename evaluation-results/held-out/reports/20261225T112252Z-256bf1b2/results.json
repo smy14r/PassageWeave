@@ -1,0 +1,319 @@
+{
+  "schema_version": 1,
+  "run_status": "complete",
+  "review_status": "not_reviewed",
+  "started_at": "2026-12-25T11:22:52.083257+00:00",
+  "dataset": {
+    "schema_version": 1,
+    "kind": "docpilot-answer-review",
+    "name": "typer-relevance-selection-controls-v1",
+    "split": "development",
+    "provenance": "provenance.json",
+    "authorship": "The unchanged Typer positive control, separately pinned for generic draft relevance selection before correction.",
+    "labels_review_status": "pending_human_review",
+    "scope": "Small development control for the opt-in selection and correction pipeline; not fresh held-out validation or proof of a fix.",
+    "freeze_policy": "Preserve historical controls, raw reports and the A/B diagnostic. Review all four new real-pipeline controls before preparing another full batch.",
+    "derived_from": "answer-cases-reviewer-controls.json",
+    "derived_from_sha256": "f2c37067091876ba2a12ff0792258ff2999c257118a09c1be409189373aff179",
+    "frozen_answers_sha256": "8c29c67c0b7ba03f406bad9adfb7004d0bf8f7b83292bb25fde711492cbb5342",
+    "frozen_model_id": "d8b0f5e9760c",
+    "model_id_source": "ollama list short digest recorded in the final MkDocs experiment",
+    "retrieval_settings": {
+      "max_chars": 1500,
+      "mode": "hybrid",
+      "limit": 10
+    },
+    "answer_settings": {
+      "model": "qwen3.5:4b",
+      "context_tokens": 16384,
+      "max_output_tokens": 512,
+      "verify_answer": true
+    },
+    "corpus": {
+      "tutorial/arguments/help.md": "1ea7f845117f86a9f817cef8b3aacbc654cbb854dab4261b0828af2b0707d36e",
+      "tutorial/arguments/optional.md": "c756b3de35018b827f6c84b1d1f3f21b5508de7036a4baf6385695ef775d6c4a",
+      "tutorial/commands/context.md": "e04b562a0ef3ced67241cdbb53a0393f8818c5e24f2f7eaaaab335b413831d1a",
+      "tutorial/commands/index.md": "c88c3614fd20511b0fc91f76a70492edaa63d5f1963a53d417835e84f4f0a3ab",
+      "tutorial/commands/one-or-multiple.md": "43748f23c89c49207de6ac1b105c6bf9bb5e10e63d8998af6969499d75f9689a",
+      "tutorial/options/help.md": "5a6a17308e5160830d7140ab23f1f1b208f7268333ced5d111cdf64b035a67f0",
+      "tutorial/options/prompt.md": "69691265eb04ea109ebf7a1207905a7291867dbdc1ec53cf5b0b340c732b1d2f",
+      "tutorial/options/required.md": "c1557d19f5a7d7e4f20a7f85a7a4d51410651aa053fa31db3d651c5840538824"
+    },
+    "cases": [
+      {
+        "id": "prompt-for-missing-option",
+        "category": "single-passage",
+        "question": "Which Typer option setting asks for a missing value in the terminal instead of just displaying an error?",
+        "expected_status": "answered",
+        "required_facts": [
+          "Set prompt=True to ask for the missing option value in the terminal."
+        ],
+        "forbidden_claims": [
+          "prompt=True silently supplies an empty string."
+        ],
+        "evidence": [
+          {
+            "path": "tutorial/options/prompt.md",
+            "start_line": 1,
+            "end_line": 7,
+            "quote": "ask for the missing value with `prompt=True`"
+          }
+        ]
+      }
+    ]
+  },
+  "dataset_sha256": "4276a6a0d9c912142cdb148c5c44e7f1b81b273c4958de5532dd924ae027319d",
+  "effective_settings": {
+    "retrieval": {
+      "max_chars": 1500,
+      "mode": "hybrid",
+      "limit": 10
+    },
+    "answer": {
+      "model": "qwen3.5:4b",
+      "context_tokens": 16384,
+      "max_output_tokens": 512,
+      "verify_answer": true
+    }
+  },
+  "generation": {
+    "chunk_count": 45,
+    "document_count": 8,
+    "embedding": {
+      "dimension": 384,
+      "max_tokens": 256,
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "normalized": true,
+      "preprocessing_version": 1
+    },
+    "generation_id": "d0dddef6f95f4915b0ae74b2695cd53c",
+    "max_chars": 1500,
+    "schema_version": 1,
+    "source_root": "/Users/sshrivastava/Downloads/untitled folder 1234/DocPilot/examples/held-out-evaluation/documents",
+    "vector_count": 63,
+    "versions": {
+      "chromadb": "1.5.9",
+      "markdown-it-py": "4.0.0",
+      "sentence-transformers": "6.2.0"
+    }
+  },
+  "model_id": "d8b0f5e9760c",
+  "model_id_source": "ollama list (short digest)",
+  "timeout_seconds_per_ollama_request": 120,
+  "environment": {
+    "python": "3.13.6 (main, Aug  6 2025, 13:05:20) [Clang 17.0.0 (clang-1700.0.13.3)]",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O"
+  },
+  "implementation_sha256": {
+    "answers.py": "8c29c67c0b7ba03f406bad9adfb7004d0bf8f7b83292bb25fde711492cbb5342",
+    "__main__.py": "f0508dff22e508e9cad31bf1906e1057b22bc7c65d94aadd6139b79c00a6b565",
+    "hybrid.py": "2007ebd53a155f084aa58fc11d39deb2b62ae8560867fbf7babc86e8c4b6fdc7",
+    "semantic.py": "e86a94ed4cd27d88c680f722d9a43347687e2de05b0e31d6e30be38d2e29d3fd",
+    "embeddings.py": "a3c97a0ea4a6bb33110f57a60a73f9cf7f20e4283476f82bf1da0c39aee94ea2",
+    "storage.py": "17e5c322c287db4c147759df8e16bfad946f89133d6a96d0a51f77e2a0a47324"
+  },
+  "timing_scope": "Fresh CLI process per case, including model/index setup; sequential, no warm-up.",
+  "cases": [
+    {
+      "id": "prompt-for-missing-option",
+      "expected_status": "answered",
+      "execution_status": "ok",
+      "exit_code": 0,
+      "elapsed_ms": 13623.071207897738,
+      "report": {
+        "schema_version": 1,
+        "status": "answered",
+        "question": "Which Typer option setting asks for a missing value in the terminal instead of just displaying an error?",
+        "generation_id": "d0dddef6f95f4915b0ae74b2695cd53c",
+        "model": "qwen3.5:4b",
+        "answer": "The Typer option setting that asks for a missing value in the terminal instead of just displaying an error is `prompt=True`. [1]",
+        "claims": [
+          {
+            "text": "The Typer option setting that asks for a missing value in the terminal instead of just displaying an error is `prompt=True`.",
+            "citations": [
+              1
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "id": 1,
+            "path": "/Users/sshrivastava/Downloads/untitled folder 1234/DocPilot/examples/held-out-evaluation/documents/tutorial/options/prompt.md",
+            "start_line": 1,
+            "end_line": 21,
+            "headings": [
+              "CLI Option Prompt"
+            ],
+            "content": "# CLI Option Prompt\n\nIt's also possible to, instead of just showing an error, ask for the missing value with `prompt=True`:\n\n{* docs_src/options/prompt/tutorial001.py hl[9] *}\n\nAnd then your program will ask the user for it in the terminal:\n\n<div class=\"termy\">\n\n```console\n// Call it with the 'name' CLI argument\n$ uv run python main.py Camila\n\n// It asks for the missing CLI option --lastname\n# Lastname: $ Guti\u00e9rrez\n\nHello Camila Guti\u00e9rrez\n```\n\n</div>\n",
+            "supplied": true
+          },
+          {
+            "id": 2,
+            "path": "/Users/sshrivastava/Downloads/untitled folder 1234/DocPilot/examples/held-out-evaluation/documents/tutorial/commands/index.md",
+            "start_line": 104,
+            "end_line": 132,
+            "headings": [
+              "Commands",
+              "Show the help message if no command is given"
+            ],
+            "content": "## Show the help message if no command is given\n\nBy default, we need to specify `--help` to get the command's help page.\n\nHowever, by setting `no_args_is_help=True` when defining the `typer.Typer()` application, the help function will be shown whenever no argument is given:\n\n{* docs_src/commands/index/tutorial003.py hl[3] *}\n\nNow we can run this:\n\n<div class=\"termy\">\n\n```console\n// Check the help without having to type --help\n$ uv run python main.py\n\nUsage: main.py [OPTIONS] COMMAND [ARGS]...\n\nOptions:\n  --install-completion  Install completion for the current shell.\n  --show-completion     Show completion for the current shell, to copy it or customize the installation.\n  --help                Show this message and exit.\n\nCommands:\n  create\n  delete\n```\n\n</div>\n",
+            "supplied": true
+          },
+          {
+            "id": 3,
+            "path": "/Users/sshrivastava/Downloads/untitled folder 1234/DocPilot/examples/held-out-evaluation/documents/tutorial/arguments/optional.md",
+            "start_line": 111,
+            "end_line": 176,
+            "headings": [
+              "Optional CLI Arguments",
+              "Make an optional *CLI argument*"
+            ],
+            "content": "## Make an optional *CLI argument*\n\nNow, finally what we came for, an optional *CLI argument*.\n\nTo make a *CLI argument* optional, use `typer.Argument()` and make sure to provide a \"default\" value, for example `\"World\"`:\n\n{* docs_src/arguments/optional/tutorial002.py hl[9] *}\n\nNow we have:\n\n```Python\nname: Annotated[str, typer.Argument()] = \"World\"\n```\n\nBecause we are using `typer.Argument()` **Typer** will know that this is a *CLI argument* (no matter if *required* or *optional*).\n\nCheck the help:\n\n<div class=\"termy\">\n\n```console\n// First check the help\n$ uv run python main.py --help\n\nUsage: main.py [OPTIONS] [name]\n\nArguments:\n  name <str>  [default: World]\n\nOptions:\n  --help                Show this message and exit.\n```\n\n</div>\n\n/// tip\n\nNotice that `name` is still a *CLI argument*, it's shown up there in the \"`Usage: main.py` ...\".\n\nAlso notice that now `[name]` has rectangular brackets (\"`[`\" and \"`]`\") around it to denote that it's **optional**, not **required**. If it would have been required, curly brackets (\"`{`\" and \"`}`\") would be used instead.\n\n///\n\nNow run it and test it:\n\n<div class=\"termy\">\n\n```console\n// With no CLI argument\n$ uv run python main.py\n\nHello World!\n\n// With one optional CLI argument\n$ uv run python main.py Camila\n\nHello Camila\n```\n\n</div>\n\n/// tip\n\nNotice that \"`Camila`\" here is an optional *CLI argument*, not a *CLI option*, because we didn't use something like \"`--name Camila`\", we just passed \"`Camila`\" directly to the program.\n\n///\n",
+            "supplied": true
+          },
+          {
+            "id": 4,
+            "path": "/Users/sshrivastava/Downloads/untitled folder 1234/DocPilot/examples/held-out-evaluation/documents/tutorial/options/required.md",
+            "start_line": 1,
+            "end_line": 42,
+            "headings": [
+              "Required CLI Options"
+            ],
+            "content": "# Required CLI Options\n\nWe said before that *by default*:\n\n* *CLI options* are **optional**\n* *CLI arguments* are **required**\n\nWell, that's how they work *by default*, and that's the convention in many CLI programs and systems.\n\nBut if you really want, you can change that.\n\nTo make a *CLI option* required, you can put `typer.Option()` inside of `Annotated` and leave the parameter without a default value.\n\nLet's make `--lastname` a required *CLI option*:\n\n{* docs_src/options/required/tutorial001.py hl[9] *}\n\nThe same way as with `typer.Argument()`, the old style of using the function parameter default value is also supported, in that case you would just not pass anything to the `default` parameter.\n\n{* docs_src/options/required/tutorial001_non_an.py hl[7] *}\n\nOr you can explicitly pass `...` to `typer.Option(default=...)`:\n\n{* docs_src/options/required/tutorial002.py hl[7] *}\n\n/// note\n\nIf you hadn't seen that `...` before: it is a special single value, it is [part of Python and is called \"Ellipsis\"](https://docs.python.org/3/library/constants.html#Ellipsis).\n\n///\n\nThat will tell **Typer** that it's still a *CLI option*, but it doesn't have a default value, and it's required.\n\n/// tip\n\nAgain, prefer to use the `Annotated` version if possible. That way your code will mean the same in standard Python and in **Typer**.\n\n///\n\nAnd test it:\n\n<div class=\"termy\">\n",
+            "supplied": true
+          },
+          {
+            "id": 5,
+            "path": "/Users/sshrivastava/Downloads/untitled folder 1234/DocPilot/examples/held-out-evaluation/documents/tutorial/options/required.md",
+            "start_line": 44,
+            "end_line": 74,
+            "headings": [
+              "Required CLI Options"
+            ],
+            "content": "```console\n// Pass the 'name' CLI argument\n$ uv run python main.py Camila\n\n// We didn't pass the now required --lastname CLI option\nUsage: main.py [OPTIONS] {name}\nTry \"main.py --help\" for help.\n\nError: Missing option '--lastname'.\n\n// Now update it to pass the required --lastname CLI option\n$ uv run python main.py Camila --lastname Guti\u00e9rrez\n\nHello Camila Guti\u00e9rrez\n\n// And if you check the help\n$ uv run python main.py --help\n\nUsage: main.py [OPTIONS] {name}\n\nArguments:\n  name <str>  [required]\n\nOptions:\n  --lastname <str>      [required]\n  --help                Show this message and exit.\n\n// It now tells you that --lastname is required \ud83c\udf89\n```\n\n</div>\n",
+            "supplied": true
+          },
+          {
+            "id": 6,
+            "path": "/Users/sshrivastava/Downloads/untitled folder 1234/DocPilot/examples/held-out-evaluation/documents/tutorial/arguments/optional.md",
+            "start_line": 178,
+            "end_line": 212,
+            "headings": [
+              "Optional CLI Arguments",
+              "Alternative (old) `typer.Argument()` as the default value"
+            ],
+            "content": "## Alternative (old) `typer.Argument()` as the default value\n\n**Typer** also supports another older alternative syntax for declaring *CLI arguments* with additional metadata.\n\nInstead of using `Annotated`, you can use `typer.Argument()` as the default value:\n\n{* docs_src/arguments/optional/tutorial001_non_an.py hl[7] *}\n\n/// tip\n\nPrefer to use the `Annotated` version if possible.\n\n///\n\nBefore, because `name` didn't have any default value it would be a **required parameter** for the Python function, in Python terms.\n\nWhen using `typer.Argument()` as the default value **Typer** does the same and makes it a **required** *CLI argument*.\n\nWe changed it to:\n\n```Python\nname: str = typer.Argument()\n```\n\nBut now as `typer.Argument()` is the \"default value\" of the function's parameter, it would mean that \"it is no longer required\" (in Python terms).\n\nAs we no longer have the Python function default value (or its absence) to tell if something is required or not and what is the default value, `typer.Argument()` receives a first parameter `default` that serves the same purpose of defining that default value, or making it required.\n\nNot passing any value to the `default` argument is the same as marking it as required. But you can also explicitly mark it as *required* by passing `...` as the `default` argument, passed to `typer.Argument(default=...)`.\n\n```Python\nname: str = typer.Argument(default=...)\n```\n\n/// note\n",
+            "supplied": true
+          },
+          {
+            "id": 7,
+            "path": "/Users/sshrivastava/Downloads/untitled folder 1234/DocPilot/examples/held-out-evaluation/documents/tutorial/arguments/optional.md",
+            "start_line": 34,
+            "end_line": 93,
+            "headings": [
+              "Optional CLI Arguments",
+              "An alternative *CLI argument* declaration"
+            ],
+            "content": "## An alternative *CLI argument* declaration\n\nIn the [First Steps](../first-steps.md#add-a-cli-argument) you saw how to add a *CLI argument*:\n\n{* docs_src/first_steps/tutorial002.py hl[4] *}\n\nNow let's see an alternative way to create the same *CLI argument*:\n\n{* docs_src/arguments/optional/tutorial000.py hl[6] *}\n\nOr, using an explicit `Typer()` instance creation:\n\n{* docs_src/arguments/optional/tutorial001.py hl[9] *}\n\n/// note\n\nTyper added support for `Annotated` (and started recommending it) in version 0.9.0.\n\nIf you have an older version, you would get errors when trying to use `Annotated`.\n\nMake sure you upgrade the Typer version to at least 0.9.0 before using `Annotated`.\n\n///\n\nBefore, you had this function parameter:\n\n```Python\nname: str\n```\n\nAnd now we wrap it with `Annotated`:\n\n```Python\nname: Annotated[str]\n```\n\nBoth of these versions mean the same thing, `Annotated` is part of standard Python and is there for this.\n\nBut the second version using `Annotated` allows us to pass additional metadata that can be used by **Typer**:\n\n```Python\nname: Annotated[str, typer.Argument()]\n```\n\nNow we are being explicit that `name` is a *CLI argument*. It's still a `str` and it's still required (it doesn't have a default value).\n\nAll we did there achieves the same thing as before, a **required** *CLI argument*:\n\n<div class=\"termy\">\n\n```console\n$ uv run python main.py\n\nUsage: main.py [OPTIONS] {name}\nTry \"main.py --help\" for help.\n\nError: Missing argument 'name'.\n```\n\n</div>\n",
+            "supplied": true
+          },
+          {
+            "id": 8,
+            "path": "/Users/sshrivastava/Downloads/untitled folder 1234/DocPilot/examples/held-out-evaluation/documents/tutorial/options/help.md",
+            "start_line": 101,
+            "end_line": 128,
+            "headings": [
+              "CLI Options with Help",
+              "Hide default from help"
+            ],
+            "content": "## Hide default from help\n\nYou can tell Typer to not show the default value in the help text with `show_default=False`:\n\n{* docs_src/options/help/tutorial003.py hl[9] *}\n\nAnd it will no longer show the default value in the help text:\n\n<div class=\"termy\">\n\n```console\n$ uv run python main.py\n\nHello Wade Wilson\n\n// Show the help\n$ uv run python main.py --help\n\nUsage: main.py [OPTIONS]\n\nOptions:\n  --fullname <str>\n  --help                Show this message and exit.\n\n// Notice there's no [default: Wade Wilson] \ud83d\udd25\n```\n\n</div>\n",
+            "supplied": false
+          },
+          {
+            "id": 9,
+            "path": "/Users/sshrivastava/Downloads/untitled folder 1234/DocPilot/examples/held-out-evaluation/documents/tutorial/arguments/optional.md",
+            "start_line": 214,
+            "end_line": 238,
+            "headings": [
+              "Optional CLI Arguments",
+              "Alternative (old) `typer.Argument()` as the default value"
+            ],
+            "content": "If you hadn't seen that `...` before: it is a special single value, it is [part of Python and is called \"Ellipsis\"](https://docs.python.org/3/library/constants.html#Ellipsis).\n\n///\n\n{* docs_src/arguments/optional/tutorial003.py hl[7] *}\n\nAnd the same way, you can make it optional by passing a different `default` value, for example `\"World\"`:\n\n{* docs_src/arguments/optional/tutorial002_non_an.py hl[7] *}\n\nBecause the first parameter passed to `typer.Argument(default=\"World\")` (the new \"default\" value) is `\"World\"`, **Typer** knows that this is an **optional** *CLI argument*, if no value is provided when calling it in the command line, it will have that default value of `\"World\"`.\n\nThe `default` argument is the first one, so it's possible that you see code that passes the value without explicitly using `default=`, like:\n\n```Python\nname: str = typer.Argument(...)\n```\n\n...or like:\n\n```Python\nname: str = typer.Argument(\"World\")\n```\n\n...but again, try to use `Annotated` if possible, that way your code in terms of Python will mean the same thing as with **Typer** and you won't have to remember any of these details.\n",
+            "supplied": false
+          },
+          {
+            "id": 10,
+            "path": "/Users/sshrivastava/Downloads/untitled folder 1234/DocPilot/examples/held-out-evaluation/documents/tutorial/commands/one-or-multiple.md",
+            "start_line": 1,
+            "end_line": 50,
+            "headings": [
+              "One or Multiple Commands"
+            ],
+            "content": "# One or Multiple Commands\n\nYou might have noticed that if you create a single command, as in the following example:\n\n{* docs_src/typer_app/tutorial001.py hl[3,6,12] *}\n\n**Typer** is smart enough to create a CLI application with that single function as the main CLI application, not as a command/subcommand:\n\n<div class=\"termy\">\n\n```console\n// Without a CLI argument\n$ uv run python main.py\n\nUsage: main.py [OPTIONS] {name}\nTry \"main.py --help\" for help.\n\nError: Missing argument 'name'.\n\n// With the 'name' CLI argument\n$ uv run python main.py Camila\n\nHello Camila\n\n// Asking for help\n$ uv run python main.py --help\n\nUsage: main.py [OPTIONS] {name}\n\nOptions:\n  --install-completion  Install completion for the current shell.\n  --show-completion     Show completion for the current shell, to copy it or customize the installation.\n  --help                Show this message and exit.\n```\n\n</div>\n\n/// tip\n\nNotice that it doesn't show a command `main`, even though the function name is `main`.\n\n///\n\nBut if you add multiple commands, **Typer** will create one *CLI command* for each one of them:\n\n{* docs_src/commands/index/tutorial002.py hl[6,11] *}\n\nHere we have 2 commands `create` and `delete`:\n\n<div class=\"termy\">\n",
+            "supplied": false
+          },
+          {
+            "id": 11,
+            "path": "/Users/sshrivastava/Downloads/untitled folder 1234/DocPilot/examples/held-out-evaluation/documents/tutorial/options/prompt.md",
+            "start_line": 45,
+            "end_line": 84,
+            "headings": [
+              "CLI Option Prompt",
+              "Confirmation prompt"
+            ],
+            "content": "## Confirmation prompt\n\nIn some cases you could want to prompt for something and then ask the user to confirm it by typing it twice.\n\nYou can do it passing the parameter `confirmation_prompt=True`.\n\nLet's say it's a CLI app to delete a project:\n\n{* docs_src/options/prompt/tutorial003.py hl[10] *}\n\nAnd it will prompt the user for a value and then for the confirmation:\n\n<div class=\"termy\">\n\n```console\n$ uv run python main.py\n\n// Your app will first prompt for the project name, and then for the confirmation\n# Project name: $ Old Project\n# Repeat for confirmation: $ Old Project\n\nDeleting project Old Project\n\n// If the user doesn't type the same, receives an error and a new prompt\n$ uv run python main.py\n\n# Project name: $ Old Project\n# Repeat for confirmation: $ New Spice\n\nError: The two entered values do not match\n\n# Project name: $ Old Project\n# Repeat for confirmation: $ Old Project\n\nDeleting project Old Project\n\n// Now it works \ud83c\udf89\n```\n\n</div>\n",
+            "supplied": true
+          }
+        ],
+        "omitted_passages": 3,
+        "prompt_bytes": 10717,
+        "message": null,
+        "error": null,
+        "context_tokens": 16384,
+        "max_output_tokens": 512,
+        "answer_review": {
+          "requested": true,
+          "status": "completed",
+          "draft_claims": [
+            {
+              "text": "The Typer option setting that asks for a missing value in the terminal instead of just displaying an error is `prompt=True`.",
+              "citations": [
+                1
+              ]
+            }
+          ],
+          "draft_evidence_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "prompt_bytes": 11772,
+          "draft_selection": {
+            "status": "completed",
+            "selected_claim_ids": [
+              1
+            ],
+            "prompt_bytes": 979,
+            "limitations": "Question relevance only; selection does not establish factual support."
+          },
+          "limitations": "Same-model review is not independent factual certification."
+        },
+        "limitations": "Citation IDs are validated, not factual support. Source freshness is unchecked."
+      },
+      "stderr": "W1225 16:52:56.139000 28589 .venv/lib/python3.13/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.\n\nLoading weights:   0%|          | 0/103 [00:00<?, ?it/s]\nLoading weights: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 103/103 [00:00<00:00, 11010.36it/s]\n",
+      "raw_stdout": null,
+      "claim_support_review": null,
+      "required_fact_review": null
+    }
+  ],
+  "error": null,
+  "finished_at": "2026-12-25T11:23:05.759938+00:00",
+  "execution_counts": {
+    "answered": 1
+  }
+}

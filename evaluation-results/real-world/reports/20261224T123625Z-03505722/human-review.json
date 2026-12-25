@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "kind": "docpilot-human-review-discussion",
+  "review_date": "2026-12-24",
+  "source_results": "results.json",
+  "source_results_sha256": "71fca343417eef26a8b6bafbef9490d312507149a686efece3261f56e4e2117a",
+  "source_ai_review": "review.json",
+  "source_ai_review_sha256": "b95526258b5c7978021cbc508a693f623f8864cc8eeff4542e94a7e605256bee",
+  "human_review_status": "partially_confirmed_discussion",
+  "scope": "Nine previously flagged claims discussed with the user. Assistant assessments are recorded separately from explicit human confirmations. Moving to the next item is not acceptance of a verdict.",
+  "limitations": [
+    "No final whole-claim verdicts were explicitly confirmed for all nine items.",
+    "The other 89 emitted claims were not human-reviewed in this discussion.",
+    "No historical AI verdicts, aggregate scores, citations, source documents, or raw results were changed.",
+    "Factual correctness and support by the claim's own supplied citations are separate assessments."
+  ],
+  "claims": [
+    {
+      "case_id": "minimum-configuration",
+      "claim_number": 2,
+      "text": "The value for the site_name setting must be a string.",
+      "citations": [3],
+      "assistant_assessment": {
+        "factual": "The configuration definition documents the expected string type; this is not a hallucination.",
+        "own_citation": "Citation 3 supplies a tutorial example rather than the explicit configuration definition.",
+        "supporting_source": "user-guide/configuration.md:19",
+        "proposed_note": "Factually supported; cite the configuration definition for direct support."
+      },
+      "human_confirmation": {
+        "status": "confirmed_scope_only",
+        "scope": "The user pointed to the configuration definition stating that site_name should be a string.",
+        "whole_claim_and_citation_verdict": "pending"
+      }
+    },
+    {
+      "case_id": "localization-boundary",
+      "claim_number": 3,
+      "text": "The setup for enabling localized theme labels involves wrapping text in HTML templates with `{% trans %}` and `{% endtrans %}` tags.",
+      "citations": [3],
+      "assistant_assessment": {
+        "factual": "Valid for the illustrated custom-theme development workflow; the claim omits that scope.",
+        "own_citation": "The cited passage explicitly introduces an example on a custom-theme fork, not universal installation steps.",
+        "supporting_source": "dev-guide/themes.md:1053",
+        "proposed_note": "Partial support for the unqualified setup claim; preserve the custom-theme condition."
+      },
+      "human_confirmation": {"status": "pending"}
+    },
+    {
+      "case_id": "override-parent-theme",
+      "claim_number": 1,
+      "text": "The `theme.custom_dir` configuration option points to a directory of files that override files in a parent theme defined by `theme.name`. Any file in `custom_dir` with the same name as a file in the parent theme replaces the parent's file, while additional files are added. The contents of `custom_dir` must mirror the directory structure of the parent theme.",
+      "citations": [1],
+      "assistant_assessment": {
+        "factual": "Replacement and addition behavior is supported. The source recommends mirroring rather than declaring it mandatory.",
+        "own_citation": "The cited source says should mirror, not must mirror.",
+        "supporting_source": "user-guide/customizing-your-theme.md:47",
+        "proposed_note": "Partial support due to qualification overstatement, not wholly incorrect behavior."
+      },
+      "human_confirmation": {"status": "pending"}
+    },
+    {
+      "case_id": "override-parent-theme",
+      "claim_number": 4,
+      "text": "When `theme.name` is set to `null`, the `custom_dir` directory must contain a `main.html` template file which extends `base.html`. The path for `custom_dir` should be relative to the configuration file or an absolute path from the root of the local file system.",
+      "citations": [3],
+      "assistant_assessment": {
+        "factual": "main.html is required; extending base.html is explicitly optional. theme.name is configuration, not a template doing inheritance.",
+        "own_citation": "The cited minimum setup establishes a relative path, not the added absolute-path alternative. This alone does not prove absolute paths invalid.",
+        "supporting_sources": ["dev-guide/themes.md:22", "dev-guide/themes.md:111"],
+        "proposed_note": "Partial support; remove mandatory base.html inheritance and cite any absolute-path alternative separately."
+      },
+      "human_confirmation": {
+        "status": "terminology_clarified",
+        "scope": "The user clarified that theme.name does not extend main.html.",
+        "whole_claim_and_citation_verdict": "pending"
+      }
+    },
+    {
+      "case_id": "github-project-deployment",
+      "claim_number": 2,
+      "text": "You should review the build first because running `mkdocs gh-deploy` will not allow you to review the built site before it is pushed to GitHub, so changes made to the docs must be verified beforehand using the `build` or `serve` commands.",
+      "citations": [1],
+      "assistant_assessment": {
+        "factual": "The rationale for reviewing before gh-deploy is correct, especially given the question's explicit request for that rationale.",
+        "own_citation": "The source supports the lack of a pre-push review step but says may want to verify, not a mandatory deployment prerequisite.",
+        "supporting_source": "user-guide/deploying-your-docs.md:33",
+        "proposed_note": "Correct rationale; minor wording overstatement, not a hallucination."
+      },
+      "human_confirmation": {
+        "status": "confirmed_scope_only",
+        "scope": "The user selected the no-pre-push-review passage and affirmed the correctness of that rationale.",
+        "whole_claim_and_citation_verdict": "pending"
+      }
+    },
+    {
+      "case_id": "offline-distribution",
+      "claim_number": 3,
+      "text": "The search plugin must be disabled or replaced with a third-party plugin designed for the `file://` scheme by setting the `plugins` list to an empty array.",
+      "citations": [3],
+      "assistant_assessment": {
+        "factual": "Both alternatives exist, but an empty list only disables all plugins and cannot configure a replacement.",
+        "own_citation": "The source separates disabling plugins from configuring a compatible third-party search plugin.",
+        "supporting_source": "user-guide/deploying-your-docs.md:181",
+        "proposed_note": "Partial support; separate the disabling instruction from the replacement alternative."
+      },
+      "human_confirmation": {"status": "pending"}
+    },
+    {
+      "case_id": "generic-static-host",
+      "claim_number": 2,
+      "text": "To serve the site, you must upload the contents of the `site` directory (the default output directory) to the root directory of your hosting provider's server.",
+      "citations": [1, 2],
+      "assistant_assessment": {
+        "factual": "Correct general static-host deployment guidance; the actual destination depends on the provider.",
+        "own_citation": "The source qualifies this as general guidance and instructs adjusting the destination for the host.",
+        "supporting_source": "user-guide/deploying-your-docs.md:118",
+        "proposed_note": "Preserve the provider-dependent qualification rather than a universal server-root requirement."
+      },
+      "human_confirmation": {"status": "pending"}
+    },
+    {
+      "case_id": "relative-markdown-links",
+      "claim_number": 1,
+      "text": "Links between MkDocs source pages should target Markdown documents (files with extensions like .md, .markdown, etc.) using relative paths, rather than generated HTML.",
+      "citations": [1],
+      "assistant_assessment": {
+        "factual": "The core guidance is supported. Other extensions are not established by this excerpt; that does not prove them invalid.",
+        "own_citation": "The cited passage demonstrates .md rather than an extension list.",
+        "supporting_source": "user-guide/writing-your-docs.md:200",
+        "proposed_note": "Core guidance supported; omit or separately support the added extensions."
+      },
+      "human_confirmation": {"status": "pending"}
+    },
+    {
+      "case_id": "standalone-theme-minimum",
+      "claim_number": 5,
+      "text": "The contents of the `custom_dir` should mirror the directory structure of a parent theme if overriding files, but for a standalone theme with `name: null`, it must contain all necessary files to function independently.",
+      "citations": [7],
+      "assistant_assessment": {
+        "factual": "Supported by the explicit custom_dir definition.",
+        "own_citation": "Evidence 7 supplies override examples; supplied evidence 8 contains the explicit supporting definition.",
+        "supporting_source": "user-guide/customizing-your-theme.md:47",
+        "proposed_note": "Factually supported; cite evidence 8 instead of 7 for direct support."
+      },
+      "human_confirmation": {"status": "pending"}
+    }
+  ]
+}

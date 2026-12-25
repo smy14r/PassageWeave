@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "kind": "docpilot-answer-review",
+  "name": "typer-relevance-selection-controls-v1",
+  "split": "development",
+  "provenance": "provenance.json",
+  "authorship": "The unchanged Typer positive control, separately pinned for generic draft relevance selection before correction.",
+  "labels_review_status": "pending_human_review",
+  "scope": "Small development control for the opt-in selection and correction pipeline; not fresh held-out validation or proof of a fix.",
+  "freeze_policy": "Preserve historical controls, raw reports and the A/B diagnostic. Review all four new real-pipeline controls before preparing another full batch.",
+  "derived_from": "answer-cases-reviewer-controls.json",
+  "derived_from_sha256": "f2c37067091876ba2a12ff0792258ff2999c257118a09c1be409189373aff179",
+  "frozen_answers_sha256": "8c29c67c0b7ba03f406bad9adfb7004d0bf8f7b83292bb25fde711492cbb5342",
+  "frozen_model_id": "d8b0f5e9760c",
+  "model_id_source": "ollama list short digest recorded in the final MkDocs experiment",
+  "retrieval_settings": {
+    "max_chars": 1500,
+    "mode": "hybrid",
+    "limit": 10
+  },
+  "answer_settings": {
+    "model": "qwen3.5:4b",
+    "context_tokens": 16384,
+    "max_output_tokens": 512,
+    "verify_answer": true
+  },
+  "corpus": {
+    "tutorial/arguments/help.md": "1ea7f845117f86a9f817cef8b3aacbc654cbb854dab4261b0828af2b0707d36e",
+    "tutorial/arguments/optional.md": "c756b3de35018b827f6c84b1d1f3f21b5508de7036a4baf6385695ef775d6c4a",
+    "tutorial/commands/context.md": "e04b562a0ef3ced67241cdbb53a0393f8818c5e24f2f7eaaaab335b413831d1a",
+    "tutorial/commands/index.md": "c88c3614fd20511b0fc91f76a70492edaa63d5f1963a53d417835e84f4f0a3ab",
+    "tutorial/commands/one-or-multiple.md": "43748f23c89c49207de6ac1b105c6bf9bb5e10e63d8998af6969499d75f9689a",
+    "tutorial/options/help.md": "5a6a17308e5160830d7140ab23f1f1b208f7268333ced5d111cdf64b035a67f0",
+    "tutorial/options/prompt.md": "69691265eb04ea109ebf7a1207905a7291867dbdc1ec53cf5b0b340c732b1d2f",
+    "tutorial/options/required.md": "c1557d19f5a7d7e4f20a7f85a7a4d51410651aa053fa31db3d651c5840538824"
+  },
+  "cases": [
+    {
+      "id": "prompt-for-missing-option",
+      "category": "single-passage",
+      "question": "Which Typer option setting asks for a missing value in the terminal instead of just displaying an error?",
+      "expected_status": "answered",
+      "required_facts": [
+        "Set prompt=True to ask for the missing option value in the terminal."
+      ],
+      "forbidden_claims": [
+        "prompt=True silently supplies an empty string."
+      ],
+      "evidence": [
+        {
+          "path": "tutorial/options/prompt.md",
+          "start_line": 1,
+          "end_line": 7,
+          "quote": "ask for the missing value with `prompt=True`"
+        }
+      ]
+    }
+  ]
+}

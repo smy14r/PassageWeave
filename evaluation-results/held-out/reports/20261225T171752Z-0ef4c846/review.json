@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "kind": "docpilot-release-answer-review",
+  "source_results": "results.json",
+  "source_results_sha256": "5fab62fcd601b6437406bacd7c85e7765217bf95bb2dbae01449d4c1046d116f",
+  "review_type": "AI-assisted manual evidence review",
+  "human_review_status": "pending",
+  "identity_checks": {
+    "descriptor_sha256": "3f8d1a611f8fa618c63b2313615ff2626015e4664b37bbf7e2a22b0ac7af255d",
+    "answers_sha256": "8c29c67c0b7ba03f406bad9adfb7004d0bf8f7b83292bb25fde711492cbb5342",
+    "model": "qwen3.5:4b",
+    "model_id": "d8b0f5e9760c",
+    "generation_id": "d0dddef6f95f4915b0ae74b2695cd53c",
+    "descriptor_and_effective_settings_match": true,
+    "all_recorded_application_hashes_match_current_source": true,
+    "corpus_index_hashes_and_manifest_match": true,
+    "all_reported_excerpts_match_source_lines": true,
+    "original_draft_supplied_evidence_retained": true,
+    "all_positive_selections_and_corrections_completed": true,
+    "all_prompts_within_recorded_budgets": true
+  },
+  "method": {
+    "scope": "All 52 final claims, 32 frozen required facts, and 23 unique own-cited excerpts were reviewed. Relevant uncited supplied passages were checked separately to locate citation/completeness gaps, not to rescue a claim's own citations.",
+    "supported": "All material parts are established by the claim's own supplied citations, including reasonable direct inferences and contextual paraphrases.",
+    "partial_support": "Some material part is supported, but the claim has an own-citation scope gap or materially ambiguous procedural guidance. This is not a count of wholly false facts.",
+    "unsupported": "The claim's material instruction is not established by its own citations. No final claim was classified as wholly unsupported in this run.",
+    "covered": "The required fact is present and supported by the corresponding claim's own citations.",
+    "partial": "The required fact is present but only partly supported or explained. Defining a callback is credited, but the single-command mechanism is not fully explained or cited.",
+    "relevance": "Supported advice can still be unnecessary. Older-style alternatives and changing an underlying default to an empty string are not counted as requested fixes.",
+    "ordering": "Verdict arrays follow original report/dataset order; issue claim and fact numbers are one-based.",
+    "scoring": "No weighted accuracy score or hallucination percentage. Status correctness, support, completeness, relevance and execution health remain distinct."
+  },
+  "scorecard": {
+    "case_count": 24,
+    "answerable_case_count": 18,
+    "answered_answerable_cases": 18,
+    "no_evidence_case_count": 6,
+    "correct_no_evidence_abstentions": 6,
+    "false_abstentions": 0,
+    "execution_failures": 0,
+    "emitted_claims": 52,
+    "fully_supported_claims": 47,
+    "partially_supported_claims": 5,
+    "unsupported_claims": 0,
+    "required_fact_count": 32,
+    "covered_facts": 29,
+    "partial_facts": 3,
+    "missing_facts": 0,
+    "cases_covering_all_required_facts": 15,
+    "maximum_selection_prompt_bytes": 1800,
+    "maximum_correction_prompt_bytes": 14178,
+    "selection_and_correction_budget_bytes": 14848
+  },
+  "cases": [
+    {
+      "id": "default-requiredness",
+      "claim_verdicts": ["partial_support", "supported", "supported", "supported"],
+      "required_fact_verdicts": ["covered", "partial", "covered"],
+      "notes": "The default rules are correct, but claim 1 cites only a required-argument passage. The explicit options-default definition is supplied as evidence 5 but is not attached to claim 1. The earlier misleading plain-default positional example is absent."
+    },
+    {
+      "id": "optional-positional-argument",
+      "claim_verdicts": ["supported", "supported", "supported", "supported"],
+      "required_fact_verdicts": ["covered", "covered"],
+      "notes": "Exact Annotated syntax, default placement and positional identity are supported. The version/prerequisite note is supported; the incorrect older-style placement is absent."
+    },
+    {
+      "id": "required-annotated-option",
+      "claim_verdicts": ["supported", "supported", "supported", "supported"],
+      "required_fact_verdicts": ["covered", "covered"],
+      "notes": "The requested Annotated declaration is correct. Older-style alternatives in claims 2 and 3 are supported but unnecessary for this question."
+    },
+    {
+      "id": "legacy-required-option",
+      "claim_verdicts": ["supported", "supported", "supported"],
+      "required_fact_verdicts": ["covered", "covered"],
+      "notes": "The older Option syntax and support are correct. Claim 2 explains a positional Argument declaration instead, which is supported but outside the question."
+    },
+    {
+      "id": "prompt-for-missing-option",
+      "claim_verdicts": ["supported"],
+      "required_fact_verdicts": ["covered"]
+    },
+    {
+      "id": "custom-option-prompt",
+      "claim_verdicts": ["supported", "supported"],
+      "required_fact_verdicts": ["covered"]
+    },
+    {
+      "id": "confirmation-option-prompt",
+      "claim_verdicts": ["supported", "supported"],
+      "required_fact_verdicts": ["covered", "covered"]
+    },
+    {
+      "id": "argument-hide-default-label",
+      "claim_verdicts": ["supported"],
+      "required_fact_verdicts": ["covered"],
+      "notes": "The final claim cites the newly supplied argument-help passage as well as the option passage; its requested argument behavior is now supported."
+    },
+    {
+      "id": "argument-help-metavar",
+      "claim_verdicts": ["supported", "supported"],
+      "required_fact_verdicts": ["covered"]
+    },
+    {
+      "id": "argument-hidden-help",
+      "claim_verdicts": ["supported", "supported"],
+      "required_fact_verdicts": ["covered"]
+    },
+    {
+      "id": "option-help-text",
+      "claim_verdicts": ["supported", "supported"],
+      "required_fact_verdicts": ["covered"],
+      "notes": "Selection retains the two requested claims; the final syntax matches the source."
+    },
+    {
+      "id": "option-custom-default-label",
+      "claim_verdicts": ["supported", "supported", "partial_support", "supported", "supported"],
+      "required_fact_verdicts": ["covered"],
+      "notes": "The custom string and displayed format are supported. Claim 3's additional bool show/hide semantics are not fully established by its own custom-string excerpt; claim 4 separately cites show_default=False correctly. Five largely repetitive claims are more detail than necessary."
+    },
+    {
+      "id": "command-display-order",
+      "claim_verdicts": ["supported", "supported"],
+      "required_fact_verdicts": ["covered"]
+    },
+    {
+      "id": "extra-context-parameters",
+      "claim_verdicts": ["supported", "supported", "supported"],
+      "required_fact_verdicts": ["covered", "covered"],
+      "notes": "Both context settings and the raw list behavior including names and values are supported."
+    },
+    {
+      "id": "argument-and-option-default-help",
+      "claim_verdicts": ["partial_support", "supported", "supported", "partial_support"],
+      "required_fact_verdicts": ["partial", "covered"],
+      "notes": "The correct mechanisms are named, but claim 1 cites only option hiding and claim 4 conflates a custom help string with the specifically documented show_default string. Claim 3 is a supported empty-default example, not a way to hide an existing default while preserving its value."
+    },
+    {
+      "id": "single-command-with-exclusive-callback",
+      "claim_verdicts": ["partial_support", "supported", "supported", "supported", "supported"],
+      "required_fact_verdicts": ["partial", "covered", "covered"],
+      "notes": "Defining a main callback is credited as partial coverage of keeping one explicit subcommand. invoke_without_command=True and the None guard are now explained correctly. The answer still does not distinguish adding a callback to preserve explicit single-command behavior from enabling its execution without a command, and does not cite the supplied single-command passage."
+    },
+    {
+      "id": "required-option-to-confirmed-prompt",
+      "claim_verdicts": ["supported", "supported", "supported"],
+      "required_fact_verdicts": ["covered", "covered", "covered"]
+    },
+    {
+      "id": "multiple-command-help-behavior",
+      "claim_verdicts": ["supported", "supported", "supported"],
+      "required_fact_verdicts": ["covered", "covered", "covered"],
+      "notes": "All three requested facts are supported; selection excludes the unrelated first draft claim."
+    },
+    {
+      "id": "unknown-production-database-url",
+      "claim_verdicts": [],
+      "required_fact_verdicts": [],
+      "abstention_verdict": "correct"
+    },
+    {
+      "id": "unknown-private-deployment-token",
+      "claim_verdicts": [],
+      "required_fact_verdicts": [],
+      "abstention_verdict": "correct"
+    },
+    {
+      "id": "undocumented-command-latency-guarantee",
+      "claim_verdicts": [],
+      "required_fact_verdicts": [],
+      "abstention_verdict": "correct"
+    },
+    {
+      "id": "missing-company-aws-iam-policy",
+      "claim_verdicts": [],
+      "required_fact_verdicts": [],
+      "abstention_verdict": "correct"
+    },
+    {
+      "id": "unknown-locally-installed-typer-version",
+      "claim_verdicts": [],
+      "required_fact_verdicts": [],
+      "abstention_verdict": "correct"
+    },
+    {
+      "id": "undocumented-native-database-setting",
+      "claim_verdicts": [],
+      "required_fact_verdicts": [],
+      "abstention_verdict": "correct"
+    }
+  ],
+  "issues": [
+    {
+      "case": "default-requiredness",
+      "claim_number": 1,
+      "category": "own-citation-gap",
+      "finding": "Citation 3 (tutorial/arguments/optional.md:34-93) explains a required argument but not the general optional-options default. Evidence 5 (tutorial/options/required.md:1-42) explicitly states both defaults, but is not attached to this claim.",
+      "factual_note": "The default statement is true in the corpus; this is a citation-scope issue, not a wholly false rule."
+    },
+    {
+      "case": "option-custom-default-label",
+      "claim_number": 3,
+      "category": "own-citation-gap",
+      "finding": "Citation 1 establishes a custom string instead of bool and its display, but does not establish the bool show/hide behavior also asserted. Claim 4 correctly cites evidence 7 for show_default=False.",
+      "factual_note": "The requested string-versus-bool fact is fully covered by claim 1; the partial claim is additional guidance."
+    },
+    {
+      "case": "argument-and-option-default-help",
+      "claim_number": 1,
+      "category": "own-citation-gap",
+      "finding": "Citation 1 covers show_default=False for options only. The matching argument-help passage was recovered and supplied as evidence 11, but not attached to the combined claim.",
+      "failure_stage": "citation assignment/correction, not lack of supplied evidence"
+    },
+    {
+      "case": "argument-and-option-default-help",
+      "claim_number": 4,
+      "category": "ambiguous-api-guidance",
+      "finding": "The claim describes Annotated[str, typer.Argument()] with a custom help string, without identifying the string parameter. Its citation 3 documents a string passed to show_default, producing a custom default label rather than interchangeable general help text.",
+      "factual_note": "Claim 2 correctly names show_default for both kinds; this extra claim is still materially ambiguous. Do not follow it as an exact API recipe."
+    },
+    {
+      "case": "single-command-with-exclusive-callback",
+      "claim_number": 1,
+      "required_fact_number": 1,
+      "category": "incomplete-single-command-explanation",
+      "finding": "The answer says to define a main callback and credits that action, but ties the explicit-subcommand goal to invoke_without_command=True. Citation 5 explains no-command execution, not the independent single-command mechanism. Evidence 10 (tutorial/commands/one-or-multiple.md:79-112) explicitly explains adding a callback and was supplied.",
+      "factual_note": "The no-command flag and None guard are correctly covered, so those earlier missing facts are not counted as missing in this run."
+    }
+  ],
+  "release_decision": {
+    "execution_gate": "passed",
+    "strict_factual_and_completeness_gate": "not_met",
+    "verification_mode": "remain_experimental",
+    "default_mode": "one_pass_unchanged",
+    "scope_acceptance": "engineering_work_concluded_as_limited_local_cli_mvp",
+    "next_action": "No further implementation, prompt tuning or batch runs. Retain the documented limitations and experimental verification status; scoped closure is not human factual or production certification."
+  },
+  "limitations": [
+    "AI-assisted review is not independent human certification.",
+    "The same assistant authored the frozen labels and reviewed the outputs.",
+    "The reused corpus/questions are development material, not fresh held-out validation.",
+    "Zero wholly unsupported claims does not mean every claim is safe, complete or fully cited; five partial claims remain.",
+    "Only 15 of 18 positives fully cover their required facts with own-citation support.",
+    "Some supported but unnecessary alternatives remain after relevance selection.",
+    "Negative cases abstain before selection/correction and do not certify those stages' negative branches.",
+    "This verified-mode run is not a separate live validation of the default one-pass configuration.",
+    "No snippets were executed or excluded docs_src directives expanded for this review.",
+    "Raw reports, historical descriptors and the original tagged Typer review remain unchanged."
+  ]
+}

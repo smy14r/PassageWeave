@@ -1,0 +1,1969 @@
+{
+  "schema_version": 1,
+  "name": "hybrid-scale-v1",
+  "split": "development",
+  "corpus": {
+    "api/cursor-pagination/decision.md": "6813410b1c71f49d58aadbe23b8fa087dd1434266881c51db8f328ef5304bee4",
+    "api/cursor-pagination/faq.md": "ad07c9b9ccf2d69c492021cb8a9a1857f15ee24f658c4d780316509b103fb104",
+    "api/cursor-pagination/guide.md": "210f41c158b4f0b8a33b34fcf3005d71f1a85c792f11c543a2127c12d7219903",
+    "api/cursor-pagination/reference.md": "93bc0311fb96e41d1b938dc4344cae6d6ab9fa548c88e9fc2861b04b38ed35c0",
+    "api/cursor-pagination/troubleshooting.md": "6febc396ac8bc549023f2747a7975f20fa8a8c4ec76b8931495eb9af99861664",
+    "api/webhook-signatures/decision.md": "94ba8608b9ac6d84893947e45e231feae44a3c6ca56512492719130cd47c4555",
+    "api/webhook-signatures/faq.MD": "0c37189b7d7fd5d24f8140b8dda01292a5f664df1e0f242f81ad2f7651b4f3ee",
+    "api/webhook-signatures/guide.md": "3f7d9a0b9ecd263616af5baaad00ef9d2e0bfe46b42296f2abc7fd6a4e998dc5",
+    "api/webhook-signatures/reference.md": "8a2d7529bfa8ac0d40fae24ac7b9c3be71c8bb12fe12c5f8ed43c2562c21c356",
+    "api/webhook-signatures/troubleshooting.md": "2645e73e102b53880dbc107a2758f205258b71bea923e43811963e310b4d9744",
+    "data/csv-ingestion/decision.md": "f36f2f77825515092e31ab7328f63e951089b856eb9033f64950a178ce36be64",
+    "data/csv-ingestion/faq.md": "d00b3f0f41721cd9d0bbaf25585587546889f084a1a2600386b7f1ed295e2032",
+    "data/csv-ingestion/guide.md": "fcc27fc5ae22c2812144e9c233e0b1a3a5cd54f4699f3ddbbf272d608e9cb5cb",
+    "data/csv-ingestion/reference.md": "c32d272f05e507ffe2688fd4e7247d675c742ce3d1e0c6f1bbeea32f4afb6228",
+    "data/csv-ingestion/troubleshooting.md": "69095c365d5ae183b4900b91993f94c93a2e450f054ea42e03a7f32a9df8b2bb",
+    "data/timezone-scheduling/decision.md": "a45b08942ddb88a153f2d216caea0e3135aa87d7774841de0516e3a3283d5171",
+    "data/timezone-scheduling/faq.md": "a86196c48e988d5cca6aad623d9e22668f91807bfed8400cd6d5a1a24e27e72e",
+    "data/timezone-scheduling/guide.md": "e52dbb0ee67de698092455bb50dec0824e3064255519d6871e6d27e976d5c09a",
+    "data/timezone-scheduling/reference.md": "a39467f57b8001ce7c77af00fbbba81e645a677b812a0afa9b7ba6e68f4b96ae",
+    "data/timezone-scheduling/troubleshooting.md": "2a831574f403626bedca392e88615145c5bee00296d2668eb96fe6d1aa4451af",
+    "database/postgres-pooling/decision.md": "6d6b82597771c316b02b4047f1f38e1893073fa8bff19443d377381f5dd64849",
+    "database/postgres-pooling/faq.md": "a541a5ef38c28735c0f5e6c7672948c54eff62be78f14fef335670f127ff0f96",
+    "database/postgres-pooling/guide.md": "b85d6186029c6329cf80cf6ac5e7bd5c49849eecde5fd7814d61104a85b3f137",
+    "database/postgres-pooling/reference.md": "4a5a4a05e3b680775c222126a3ed587a9fcf6979c85e90523a2492bf619022e1",
+    "database/postgres-pooling/troubleshooting.md": "c9afd91309a93e71b847669e8db718d3fb34189e4cada53b64ff8fe321145949",
+    "database/schema-evolution/decision.md": "c6d150a7ae0ebce1e8ec32745dd4a01a08e9226ab682234b43e85235119b84e0",
+    "database/schema-evolution/faq.md": "a5d8728059716e695568e6341c502823e84b41409aa7650835b7e7bebebf3328",
+    "database/schema-evolution/guide.md": "a174a2557b8994ecb1810ba0b27c6cfe3791759e1bd6e7b83b144a8b2746eca2",
+    "database/schema-evolution/reference.md": "a2dd3ec30674a4e335ce61a8e592d691a1a33e164758f3031d53c847f8eb7662",
+    "database/schema-evolution/troubleshooting.md": "171dce70651040ef02cbba36f3b4727990418c3b613d64b29cd1cff157fc3e12",
+    "database/sqlite-wal/decision.md": "068528ab61254d05fa9cdde8c545b95eef01ee1870a12a24c915f9a59b655d0f",
+    "database/sqlite-wal/faq.MD": "1cfeaf9d2c9cf81fac23dbf0662d200a342098bd463efb4990d1b199bab55971",
+    "database/sqlite-wal/guide.md": "3b020bdb980f898c2880f0656da8624b54c4ed0297a2b630b05a8c93da92cf41",
+    "database/sqlite-wal/reference.md": "c4e6051fa32a371e00ac2e2e902d660b41a5f135fb3c9fc740b381c438ae8f8f",
+    "database/sqlite-wal/troubleshooting.md": "842864fc6f138d56faf31268199051f8f2445b737e09b02d41b1004b012f5f0b",
+    "delivery/ci-artifacts/decision.md": "cd1eb79f89304b4f085b4a0853454b59653d2142021253abb72aa3ebdf72dbdd",
+    "delivery/ci-artifacts/faq.MD": "f84e2c6753437173d45481f852d48ae89e962026305f29909d7f33e129ed47e9",
+    "delivery/ci-artifacts/guide.md": "cd3117d6e32a7273629e278cfe526af24efd507d222045ffbed55118b0504bf6",
+    "delivery/ci-artifacts/reference.md": "3cbc5bb8c76ff9db674e9c2881bdebd86230af8543a2c6d4143788d3bf1bf98f",
+    "delivery/ci-artifacts/troubleshooting.md": "0a142ad5f277acacb6ab40119e5113d8d6b082d5ec9bdd6377a91bea3944f1c0",
+    "delivery/deployment-canary/decision.md": "7f9c54cc36d8b78203db6569e121a665186d66c907ed394d7350a455c5a0e641",
+    "delivery/deployment-canary/faq.md": "63a1f095b3ad6d3fb8eb3be323f83fcbfbd45759239869d552978c7b30041725",
+    "delivery/deployment-canary/guide.md": "5a3c09bc10194280cc0d440d2aaa8dba5806d9dca3ff9aaadf2389359bcd1cf3",
+    "delivery/deployment-canary/reference.md": "e982f57841fd47c90eff8a10c1977ebc748e3609e8f1f9e36f181d7d8fe884e4",
+    "delivery/deployment-canary/troubleshooting.md": "99d0bf74fcf12570b36c2b2d129ba4721032462016c59e07c49323e0a424dad5",
+    "delivery/feature-flags/decision.md": "a1d39597bee85efa3701d37cb19a08bc29e2acc0dbbecac2a06b8f8e76549c08",
+    "delivery/feature-flags/faq.md": "6f3303f827b9a6d719ce307f83b2fce8d49620ea2a96c2a963509132343d3e53",
+    "delivery/feature-flags/guide.md": "283578dbf2cf829704817003f8d5f785ce099a9593480e5b5f0ac2091c3c8634",
+    "delivery/feature-flags/reference.md": "7f62263c92cf70b60db35af991484f72461b1dc44960ba81e61504c3f170f81c",
+    "delivery/feature-flags/troubleshooting.md": "e276fbe99fa0b3237b5598db84d4f9ccd661acf2f607590b93106c4eec344919",
+    "development/git-large-files/decision.md": "a31a7dcaa13db1cabf89cd56b5eb0b2a2c3d2322a0c8c3699837bad92f3f5f36",
+    "development/git-large-files/faq.md": "abfbb362bae6ce7ddb82e6ada344df21a47ac8ac11d769ad9c588bb192229565",
+    "development/git-large-files/guide.md": "3ab1b4145fde517d64d68b8129f861ee77de0df6c27b07267a60c32b3bff4155",
+    "development/git-large-files/reference.md": "160c50762309b074845fe26d62aaa54afe564fcb7da49848f9b1351801a5caf6",
+    "development/git-large-files/troubleshooting.md": "6dc486ddd44cb719cd37b9ee607e54c439665d478adac8b69ec4fb11bfe8949c",
+    "development/javascript-modules/decision.md": "bdaa1e2d9243b42ec1683e51f525f87d37a21d837100f161e80b840317d8baf0",
+    "development/javascript-modules/faq.md": "706742acfa95684f626a22b4a1f7e85c3f3f5e42f2cbf452c817f6fc404cd766",
+    "development/javascript-modules/guide.md": "03d4351479dbb517e3f25149afee592034dc0b340b0f76f2064ae97d98a8991d",
+    "development/javascript-modules/reference.md": "42cf785619a122eede717cd30911bdf9bc5382813f9feba8816592f42b829c95",
+    "development/javascript-modules/troubleshooting.md": "c0530a4366121ef42451626f566934a1635ec3dd443f8e08eb33c228e64e957a",
+    "development/python-packaging/decision.md": "aaa83032ffaceaec1d453685203883aa717bab40d63e2d3dc745607788c10064",
+    "development/python-packaging/faq.MD": "160723bd8426d5988d290a42c3505371590945807e270b1cfdb84ef4d6059a76",
+    "development/python-packaging/guide.md": "ef48067e859ca8668457d8a24aaddf8f0b7f23f308dc74c0f8140c9369c61f85",
+    "development/python-packaging/reference.md": "93bd077f7156c3e6b4140a60c4e554037879731a42158c76c34f0d120b62654f",
+    "development/python-packaging/troubleshooting.md": "2d9602e49f37d4c0c117adac18c3492f874a810bcc434d699e31c58fd1fd5e76",
+    "documentation/markdown-links/decision.md": "0eabff5f524cb2fa215c4fa8799b10160c5ba13c715b5e797d354a1e64333c1e",
+    "documentation/markdown-links/faq.MD": "e6f9834a04fbed5c0a93d9995011bb75ec47deb06469a81b3b30a5e20e76306d",
+    "documentation/markdown-links/guide.md": "28690a3438bcd7d58d582ff9ebc13b4c832ba45622a09f338a233086896f2ff0",
+    "documentation/markdown-links/reference.md": "ef96410bbf3efe3545014064bd75c3db60f8ab98c73ad698f43f6c5174e822ba",
+    "documentation/markdown-links/troubleshooting.md": "0cdac6efe82f695a6eea57e06c427b29d42b5b64d1abc816ff959f8f1cb4069f",
+    "filesystem/filesystem-links/decision.md": "7de0daeacc686456c670ae89373ec0d5180e81fee36efc3556359a37225d7a95",
+    "filesystem/filesystem-links/faq.md": "90b552753dec54f6ea19673b2c996c849da642381ccf6662aef09425199c0628",
+    "filesystem/filesystem-links/guide.md": "3eb1b89229992be74e388efb6edd55a97ad7d26e985c4f0ba871ffe853489299",
+    "filesystem/filesystem-links/reference.md": "ffe0a84f34f849d49974ad65c259c26f9e627b1c83ef92df05f91e26fdf7c582",
+    "filesystem/filesystem-links/troubleshooting.md": "6291885c5ef0d95d59b64235ad2fc189289ed0446f1f16bc5c2eda1821db0eda",
+    "identity/browser-cookies/decision.md": "981528353f7cbc74360f06b6c5168b4f698342ccbc77e87cb5257cde1deb915f",
+    "identity/browser-cookies/faq.md": "a0ad857bbcc38cdd2fce32f993ae13f55ec3cb2ea0750da5cd498019be0be7c0",
+    "identity/browser-cookies/guide.md": "74c863b565a6bfea5101a4040a866d2857e124823116f8a629b103ff486b672e",
+    "identity/browser-cookies/reference.md": "0c9d3c09b43fb2ad58afd3faab5b602bf05fefbd63486a5185d31dfd7c257093",
+    "identity/browser-cookies/troubleshooting.md": "3bbf3c54cb3df1445498862d8857fe1427646cec67324150094b43ffea10e397",
+    "identity/oauth-pkce/decision.md": "57303c4db5a9cde2c2ff5749dcc4ce86be95ece420df6c15bf14c239dcf8614b",
+    "identity/oauth-pkce/faq.md": "5ea6a87e4898e184b09fc1bef7752c21f53426cfcabb8baa86b76808439bcf0c",
+    "identity/oauth-pkce/guide.md": "581d4a8f2540f825bed0de841d61da3581d88920b4b412837ea28c680e04f479",
+    "identity/oauth-pkce/reference.md": "d7b4744d470d03cfb3eb9a1609b2a108c34131a73cd6ea4dc9d62ea906a70960",
+    "identity/oauth-pkce/troubleshooting.md": "555689cbf7f04dab0b5c0156df4af56ee4477a1925c98cd8b291ceb974391903",
+    "messaging/queue-delivery/decision.md": "42e7329175396808bf934c38f2f8d3d705c0607c63e1482311525e2591e559b9",
+    "messaging/queue-delivery/faq.md": "3bba21f7a73825288e9c30486b76f0790d17e35a55c06e7a8c64a42a3efae44b",
+    "messaging/queue-delivery/guide.md": "8c89b0269ba5a90ccd766c03f42c61243ef4c581777698967ba3f5fa0ee856aa",
+    "messaging/queue-delivery/reference.md": "e4632e89be37f575c7f18b50b2e31dca585bbb8a9b1e2b83b1b38d2ecf693400",
+    "messaging/queue-delivery/troubleshooting.md": "3c855105853c1958a4fb5df5ee305b7cf663f417ec45c6d5bf512619e63a2702",
+    "messaging/stream-offsets/decision.md": "291b7d8b2cc0c0533349dead0a81de4f773fab6f13c8dd60d81347e48fe303f2",
+    "messaging/stream-offsets/faq.MD": "f74cfe96c2122d9e9d714f464ad44670fac71118031524f16ba179906dcc1b4d",
+    "messaging/stream-offsets/guide.md": "029fd928ebf4fa71309618bb265629de8929b8a6c65c2058b2e2add12acb9086",
+    "messaging/stream-offsets/reference.md": "60c14b8e433f49a02d50907c796b85399fb0a43e39e73039ad08753845695ada",
+    "messaging/stream-offsets/troubleshooting.md": "df5413eb053aa0575ecf2de6b138df179dc1d1995dedc48a163f5191fda28d54",
+    "network/dns-resolution/decision.md": "487f511a34bc5c17f33456f169e37b6d2a2c80b24e1a5324f2ea24bb61443650",
+    "network/dns-resolution/faq.md": "9b64fa8603553247d0636d49f79f6b47780388ee1571d029587687f7937b51d5",
+    "network/dns-resolution/guide.md": "1bf018d18e1f8eb556204fd9e787aa234473615bed7fb30640283a0162d4ada7",
+    "network/dns-resolution/reference.md": "60059bcfae3836d3e0ab383733ad4641e880263d8b327daad885d20625605c17",
+    "network/dns-resolution/troubleshooting.md": "db062c69e79aa4f642d592a961d36384d550dd08fe6cd37439dc5124dfed5a69",
+    "network/http-retries/decision.md": "b00610eb448a88be04203c89b87432ca8971990a00aea455bbe543e70a2d07fe",
+    "network/http-retries/faq.md": "41ddc8ad51619694c2c195485905585f919f2b7c3c7cb928771ef723604ab304",
+    "network/http-retries/guide.md": "2e89006e46a270d279f6ac2e70e626c255e8f45e444d3170818cf72496c08f4c",
+    "network/http-retries/reference.md": "fee7ed8f761661fab87ebd9072cd0d73b2e49db5f5f3f596579ceb8c786d6f8a",
+    "network/http-retries/troubleshooting.md": "583b7be336a88c0323a6ce87f5908f18eab030abc87638c4d49970f82990e2d2",
+    "network/tls-certificates/decision.md": "a822b1d3e303b158b554c2f6f6154e4427915939925566314d40f9187b393f78",
+    "network/tls-certificates/faq.MD": "c6de9fad880fc5ab0e29d9ba4aaf8eacc1fb45aa5942a7944204644dd9bc7b7a",
+    "network/tls-certificates/guide.md": "a50e2afbbc5884097ab26b9cca14885d686d851c39e623861fc605797c151edb",
+    "network/tls-certificates/reference.md": "791bd6027fcc53b061c10f48cef4a33834bc6aa6159e577f3a26aea7a606eac4",
+    "network/tls-certificates/troubleshooting.md": "6925190202501257c92d387dc5d734cb790856d2521193320f62fa10cbeaa9b5",
+    "observability/log-redaction/decision.md": "27eef92642b084434fe3e3a73e68d25820bfecbb163b430dc11493b7faa1721b",
+    "observability/log-redaction/faq.md": "b4ee216a0b14e3abec11fc38aed8b5c5150e2613d697d2d815b343ce1804d840",
+    "observability/log-redaction/guide.md": "021c28574b450fa480531d01bd8c306241da0204444e6001fbf430a4d4fe9bdd",
+    "observability/log-redaction/reference.md": "2894daecd09897422b4eb7d6ccc84f28ee8d8ddca68fc97d57cbb0262005a5ce",
+    "observability/log-redaction/troubleshooting.md": "f1c9717a71a5728f6f4f10916ecfe2fc0d0753dd13c91f6c6532dd37a96965a0",
+    "observability/metrics-cardinality/decision.md": "9313948b417bf87ef80df83fe8dc78cb8175ae13f63e8ee1e56b727fcf64cc22",
+    "observability/metrics-cardinality/faq.MD": "617989f5c4e2f77f8c7477a3a13a208085544d25b21a3091dc2d762fe0b656cf",
+    "observability/metrics-cardinality/guide.md": "9bdb6ca0ce720601270f2950b1680a00a83cde74b74fd24abdd4727a5968c148",
+    "observability/metrics-cardinality/reference.md": "53264cb6ca9825bf05e995c94179f0df3b09f3a3b92b18e9fa2a318ca0ef87ec",
+    "observability/metrics-cardinality/troubleshooting.md": "c3ae28bb35383c61909bed632483a5037d877b208771bbd3725c739cc31ea7ed",
+    "observability/trace-propagation/decision.md": "da03b66b5227abb1b7bc2c85513e73557fe9f188578d6727b7f74b2f825600c0",
+    "observability/trace-propagation/faq.md": "4b6e4caf2b106535bae8dd6b18e50628d7e859d75343a45ad11b04d5425b2170",
+    "observability/trace-propagation/guide.md": "d4471acb2370eea6b2ec7ba42eac0458ab8459179a8da8b961adb1388eead549",
+    "observability/trace-propagation/reference.md": "64c0ab8782d37393ec1f0b6fa0bb8cfe215981daf7bac9942cdaf99962ef21f4",
+    "observability/trace-propagation/troubleshooting.md": "938a299a2cdf10b3fc827274859554b85cbf35005a2721f5148840f74734b47b",
+    "platform/container-builds/decision.md": "bb97df47e029ab59f6b0a77a8097d64fc83b2ed38c8dc6e542871791ba7c016c",
+    "platform/container-builds/faq.MD": "3b8a301ab1305f743651521cb886d2c477bb53cd94a8cd98b5abd0b0b0ae5c6f",
+    "platform/container-builds/guide.md": "f966ec854238995ce300baf60a9345a2a45a0489ddc8b15345a643ab4973207b",
+    "platform/container-builds/reference.md": "9c434dcb4992c14bfc783b34cb954c2f4f5071d0bbbc649864e7d3a3240e8a59",
+    "platform/container-builds/troubleshooting.md": "ca49ccfbd123f5209f1708d47652680feebb37c4dca5e045944cbd6729a51d12",
+    "platform/kubernetes-probes/decision.md": "1ed9d1746e3c3173975b63d0101bf212ee8caef7912e8bcf5ab6acaeb8b18356",
+    "platform/kubernetes-probes/faq.md": "f562176d8632f66350ef203c3528c74a123e57a57b6856c270ebff8966c3f9bd",
+    "platform/kubernetes-probes/guide.md": "0e463845fac42da6f390b63c66b20068e4a9b39c87c0659494d868792d964cba",
+    "platform/kubernetes-probes/reference.md": "207ae2a134827128b38b31da9aedf71240f9d3e37404ca5c41ef7bc0fdf1d279",
+    "platform/kubernetes-probes/troubleshooting.md": "68c8b3dd8969fdda7f715afd61491a6bd70c67f93310cadc7cf5124b480c0d88",
+    "storage/object-storage/decision.md": "bb39db7856dd5d7e11701e569a102f551ddf2978f6c19cd7746327f79c0534bd",
+    "storage/object-storage/faq.MD": "76e0d7c20c2bcee94a136b99e6f805620432c8f7aa5480f6d3af7bbfc9b4d046",
+    "storage/object-storage/guide.md": "3d46699657b4ae3ea973259eecaf1eff83ca633de05af7de2d3caf194e7f0cdc",
+    "storage/object-storage/reference.md": "d6f90bef34c6a5dd80d6da8b59874835fda59831082127278dd3ed01cf3bbb1a",
+    "storage/object-storage/troubleshooting.md": "26935d0e369514875dba8ce6c8d50cfe6e6ffb5cc2445925e7437e0102659a36",
+    "storage/redis-cache/decision.md": "f04936d5a869f70afc32f53e7099e57583e25ac796c7bf83e256592c3d34e711",
+    "storage/redis-cache/faq.md": "6ab9d0149b917dd90bc33e85f89be3b75afc360eeeeb519bfc46ae4c7f0ffee9",
+    "storage/redis-cache/guide.md": "442ba1711553b96d511ff3056f870eace3b738394f9d7f345fe6aa54282e4c2e",
+    "storage/redis-cache/reference.md": "81a047e755daa3d025789b8ea7802b99bf1c086581c0f5a391d4dfa868f35322",
+    "storage/redis-cache/troubleshooting.md": "fa7f46451dff40916686203370cb388cf35ca34a26dae6f3eca1ad77c75c66ab",
+    "text/unicode-search/decision.md": "e19ecf38c580ae88902d3fb02e37e067056b577f780f125533371cd8aeed81ad",
+    "text/unicode-search/faq.md": "c88b5e996ee6af14f236271537e6741145b0fca00186f7b084e8d1aa8efd6f11",
+    "text/unicode-search/guide.md": "2dd365b617872b539cb07911cf98e2eb7e29852840ddd60099ef828024363cf2",
+    "text/unicode-search/reference.md": "4a1b8636be98c2668ba720cdf7e72b00db97b0fca328028167701a6d0f1f9aca",
+    "text/unicode-search/troubleshooting.md": "c8d3f517afed6da606eff860fe384322514f3a4d075e0b3f6d3f0e04fcae6fa1"
+  },
+  "queries": [
+    {
+      "id": "sqlite-wal-guide",
+      "query": "How can readers continue while SQLite writes new transactions?",
+      "relevant_passages": [
+        {
+          "path": "database/sqlite-wal/guide.md",
+          "start_line": 5,
+          "end_line": 7
+        }
+      ]
+    },
+    {
+      "id": "sqlite-wal-reference",
+      "query": "What does wal_autocheckpoint measure?",
+      "relevant_passages": [
+        {
+          "path": "database/sqlite-wal/reference.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "sqlite-wal-troubleshooting",
+      "query": "Why does a SQLite journal keep growing despite checkpoint attempts?",
+      "relevant_passages": [
+        {
+          "path": "database/sqlite-wal/troubleshooting.md",
+          "start_line": 5,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "sqlite-wal-decision",
+      "query": "Should I copy only the main SQLite file during a live backup?",
+      "relevant_passages": [
+        {
+          "path": "database/sqlite-wal/decision.md",
+          "start_line": 5,
+          "end_line": 11
+        }
+      ]
+    },
+    {
+      "id": "sqlite-wal-faq",
+      "query": "Does a successful SQLite checkpoint replace a restore rehearsal?",
+      "relevant_passages": [
+        {
+          "path": "database/sqlite-wal/faq.MD",
+          "start_line": 5,
+          "end_line": 7
+        }
+      ]
+    },
+    {
+      "id": "postgres-pooling-guide",
+      "query": "How can many API workers share a limited number of database connections?",
+      "relevant_passages": [
+        {
+          "path": "database/postgres-pooling/guide.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "postgres-pooling-reference",
+      "query": "What does pool_wait_timeout bound?",
+      "relevant_passages": [
+        {
+          "path": "database/postgres-pooling/reference.md",
+          "start_line": 10,
+          "end_line": 12
+        }
+      ]
+    },
+    {
+      "id": "postgres-pooling-troubleshooting",
+      "query": "Why does a session variable vanish when using transaction pooling?",
+      "relevant_passages": [
+        {
+          "path": "database/postgres-pooling/troubleshooting.md",
+          "start_line": 7,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "postgres-pooling-decision",
+      "query": "When is session pooling preferable to transaction pooling?",
+      "relevant_passages": [
+        {
+          "path": "database/postgres-pooling/decision.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "postgres-pooling-faq",
+      "query": "Will increasing the database pool always reduce request latency?",
+      "relevant_passages": [
+        {
+          "path": "database/postgres-pooling/faq.md",
+          "start_line": 5,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "schema-evolution-guide",
+      "query": "How do two application versions coexist while a database field is renamed?",
+      "relevant_passages": [
+        {
+          "path": "database/schema-evolution/guide.md",
+          "start_line": 5,
+          "end_line": 7
+        }
+      ]
+    },
+    {
+      "id": "schema-evolution-reference",
+      "query": "What is backfill_batch_rows used for?",
+      "relevant_passages": [
+        {
+          "path": "database/schema-evolution/reference.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "schema-evolution-troubleshooting",
+      "query": "Why does a resumed backfill skip records after offset pagination?",
+      "relevant_passages": [
+        {
+          "path": "database/schema-evolution/troubleshooting.md",
+          "start_line": 5,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "schema-evolution-decision",
+      "query": "Should a schema rollback remove the column added by a compatible release?",
+      "relevant_passages": [
+        {
+          "path": "database/schema-evolution/decision.md",
+          "start_line": 5,
+          "end_line": 11
+        }
+      ]
+    },
+    {
+      "id": "schema-evolution-faq",
+      "query": "Does a successful migration mean every row has its new field populated?",
+      "relevant_passages": [
+        {
+          "path": "database/schema-evolution/faq.md",
+          "start_line": 5,
+          "end_line": 7
+        }
+      ]
+    },
+    {
+      "id": "object-storage-guide",
+      "query": "How can I recover an earlier object after an accidental replacement?",
+      "relevant_passages": [
+        {
+          "path": "storage/object-storage/guide.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "object-storage-reference",
+      "query": "What does noncurrent_days control in a lifecycle policy?",
+      "relevant_passages": [
+        {
+          "path": "storage/object-storage/reference.md",
+          "start_line": 10,
+          "end_line": 12
+        }
+      ]
+    },
+    {
+      "id": "object-storage-troubleshooting",
+      "query": "Why is an object missing from ordinary listing even though older versions exist?",
+      "relevant_passages": [
+        {
+          "path": "storage/object-storage/troubleshooting.md",
+          "start_line": 7,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "object-storage-decision",
+      "query": "Is multipart upload completion equivalent to an application-level checksum check?",
+      "relevant_passages": [
+        {
+          "path": "storage/object-storage/decision.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "object-storage-faq",
+      "query": "Does versioning protect data if every object version is expired?",
+      "relevant_passages": [
+        {
+          "path": "storage/object-storage/faq.MD",
+          "start_line": 5,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "redis-cache-guide",
+      "query": "How should cached data change immediately after its underlying record is updated?",
+      "relevant_passages": [
+        {
+          "path": "storage/redis-cache/guide.md",
+          "start_line": 5,
+          "end_line": 7
+        }
+      ]
+    },
+    {
+      "id": "redis-cache-reference",
+      "query": "What does cache_refresh_jitter_ms configure?",
+      "relevant_passages": [
+        {
+          "path": "storage/redis-cache/reference.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "redis-cache-troubleshooting",
+      "query": "Why do many requests hit the database when one popular cache key expires?",
+      "relevant_passages": [
+        {
+          "path": "storage/redis-cache/troubleshooting.md",
+          "start_line": 5,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "redis-cache-decision",
+      "query": "When should memory eviction use LRU rather than a fixed expiry?",
+      "relevant_passages": [
+        {
+          "path": "storage/redis-cache/decision.md",
+          "start_line": 5,
+          "end_line": 11
+        }
+      ]
+    },
+    {
+      "id": "redis-cache-faq",
+      "query": "Can a cached negative lookup hide a newly created record?",
+      "relevant_passages": [
+        {
+          "path": "storage/redis-cache/faq.md",
+          "start_line": 5,
+          "end_line": 7
+        }
+      ]
+    },
+    {
+      "id": "queue-delivery-guide",
+      "query": "How do workers avoid applying an operation twice after queue redelivery?",
+      "relevant_passages": [
+        {
+          "path": "messaging/queue-delivery/guide.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "queue-delivery-reference",
+      "query": "What does visibility_timeout_seconds mean for queue workers?",
+      "relevant_passages": [
+        {
+          "path": "messaging/queue-delivery/reference.md",
+          "start_line": 10,
+          "end_line": 12
+        }
+      ]
+    },
+    {
+      "id": "queue-delivery-troubleshooting",
+      "query": "Why does a completed queue task reappear after a worker crash?",
+      "relevant_passages": [
+        {
+          "path": "messaging/queue-delivery/troubleshooting.md",
+          "start_line": 7,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "queue-delivery-decision",
+      "query": "Should a permanently malformed message be retried indefinitely?",
+      "relevant_passages": [
+        {
+          "path": "messaging/queue-delivery/decision.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "queue-delivery-faq",
+      "query": "Does extending a queue visibility lease stop all duplicate deliveries?",
+      "relevant_passages": [
+        {
+          "path": "messaging/queue-delivery/faq.md",
+          "start_line": 5,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "stream-offsets-guide",
+      "query": "When should a stream consumer commit its position relative to processing?",
+      "relevant_passages": [
+        {
+          "path": "messaging/stream-offsets/guide.md",
+          "start_line": 5,
+          "end_line": 7
+        }
+      ]
+    },
+    {
+      "id": "stream-offsets-reference",
+      "query": "What does max_poll_interval_ms protect?",
+      "relevant_passages": [
+        {
+          "path": "messaging/stream-offsets/reference.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "stream-offsets-troubleshooting",
+      "query": "Why does a consumer process records again after its partition moves?",
+      "relevant_passages": [
+        {
+          "path": "messaging/stream-offsets/troubleshooting.md",
+          "start_line": 5,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "stream-offsets-decision",
+      "query": "Should I increase partition count just to fix one slow ordered key?",
+      "relevant_passages": [
+        {
+          "path": "messaging/stream-offsets/decision.md",
+          "start_line": 5,
+          "end_line": 11
+        }
+      ]
+    },
+    {
+      "id": "stream-offsets-faq",
+      "query": "Does zero consumer lag prove downstream processing is correct?",
+      "relevant_passages": [
+        {
+          "path": "messaging/stream-offsets/faq.MD",
+          "start_line": 5,
+          "end_line": 7
+        }
+      ]
+    },
+    {
+      "id": "http-retries-guide",
+      "query": "How can retries avoid multiplying a slow HTTP request beyond its overall deadline?",
+      "relevant_passages": [
+        {
+          "path": "network/http-retries/guide.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "http-retries-reference",
+      "query": "What does Retry-After tell an HTTP client?",
+      "relevant_passages": [
+        {
+          "path": "network/http-retries/reference.md",
+          "start_line": 10,
+          "end_line": 12
+        }
+      ]
+    },
+    {
+      "id": "http-retries-troubleshooting",
+      "query": "Why can retrying a timed-out POST create duplicate orders?",
+      "relevant_passages": [
+        {
+          "path": "network/http-retries/troubleshooting.md",
+          "start_line": 7,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "http-retries-decision",
+      "query": "When should a client retry a connection failure versus a validation error?",
+      "relevant_passages": [
+        {
+          "path": "network/http-retries/decision.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "http-retries-faq",
+      "query": "Does exponential backoff by itself prevent synchronized retry storms?",
+      "relevant_passages": [
+        {
+          "path": "network/http-retries/faq.md",
+          "start_line": 5,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "cursor-pagination-guide",
+      "query": "How can clients continue paging when records are inserted between requests?",
+      "relevant_passages": [
+        {
+          "path": "api/cursor-pagination/guide.md",
+          "start_line": 5,
+          "end_line": 7
+        }
+      ]
+    },
+    {
+      "id": "cursor-pagination-reference",
+      "query": "What must a next_cursor token be bound to?",
+      "relevant_passages": [
+        {
+          "path": "api/cursor-pagination/reference.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "cursor-pagination-troubleshooting",
+      "query": "Why are records skipped when sorting only by a nonunique timestamp?",
+      "relevant_passages": [
+        {
+          "path": "api/cursor-pagination/troubleshooting.md",
+          "start_line": 5,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "cursor-pagination-decision",
+      "query": "When is offset pagination still a reasonable choice?",
+      "relevant_passages": [
+        {
+          "path": "api/cursor-pagination/decision.md",
+          "start_line": 5,
+          "end_line": 11
+        }
+      ]
+    },
+    {
+      "id": "cursor-pagination-faq",
+      "query": "Does cursor pagination provide a complete snapshot across all requests?",
+      "relevant_passages": [
+        {
+          "path": "api/cursor-pagination/faq.md",
+          "start_line": 5,
+          "end_line": 7
+        }
+      ]
+    },
+    {
+      "id": "webhook-signatures-guide",
+      "query": "How can a receiver verify that a webhook body was not altered?",
+      "relevant_passages": [
+        {
+          "path": "api/webhook-signatures/guide.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "webhook-signatures-reference",
+      "query": "What does signature_max_age_seconds bound?",
+      "relevant_passages": [
+        {
+          "path": "api/webhook-signatures/reference.md",
+          "start_line": 10,
+          "end_line": 12
+        }
+      ]
+    },
+    {
+      "id": "webhook-signatures-troubleshooting",
+      "query": "Why do valid webhook signatures fail after middleware parses JSON?",
+      "relevant_passages": [
+        {
+          "path": "api/webhook-signatures/troubleshooting.md",
+          "start_line": 7,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "webhook-signatures-decision",
+      "query": "Should a webhook receiver acknowledge before durable event storage?",
+      "relevant_passages": [
+        {
+          "path": "api/webhook-signatures/decision.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "webhook-signatures-faq",
+      "query": "Does a valid webhook signature establish that an event is new?",
+      "relevant_passages": [
+        {
+          "path": "api/webhook-signatures/faq.MD",
+          "start_line": 5,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "oauth-pkce-guide",
+      "query": "How does a public login client bind code redemption to the client that began login?",
+      "relevant_passages": [
+        {
+          "path": "identity/oauth-pkce/guide.md",
+          "start_line": 5,
+          "end_line": 7
+        }
+      ]
+    },
+    {
+      "id": "oauth-pkce-reference",
+      "query": "What is the distinction between state and code_verifier?",
+      "relevant_passages": [
+        {
+          "path": "identity/oauth-pkce/reference.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "oauth-pkce-troubleshooting",
+      "query": "Why does authorization code redemption fail after a second login tab opens?",
+      "relevant_passages": [
+        {
+          "path": "identity/oauth-pkce/troubleshooting.md",
+          "start_line": 5,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "oauth-pkce-decision",
+      "query": "Should a public client distribute a client secret to replace PKCE?",
+      "relevant_passages": [
+        {
+          "path": "identity/oauth-pkce/decision.md",
+          "start_line": 5,
+          "end_line": 11
+        }
+      ]
+    },
+    {
+      "id": "oauth-pkce-faq",
+      "query": "Does obtaining an OAuth access token mean it is valid for every API?",
+      "relevant_passages": [
+        {
+          "path": "identity/oauth-pkce/faq.md",
+          "start_line": 5,
+          "end_line": 7
+        }
+      ]
+    },
+    {
+      "id": "browser-cookies-guide",
+      "query": "How can a web session cookie be kept out of ordinary JavaScript reads?",
+      "relevant_passages": [
+        {
+          "path": "identity/browser-cookies/guide.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "browser-cookies-reference",
+      "query": "How does SameSite=Lax differ from SameSite=Strict?",
+      "relevant_passages": [
+        {
+          "path": "identity/browser-cookies/reference.md",
+          "start_line": 10,
+          "end_line": 12
+        }
+      ]
+    },
+    {
+      "id": "browser-cookies-troubleshooting",
+      "query": "Why is a Secure cookie missing during local plain HTTP testing?",
+      "relevant_passages": [
+        {
+          "path": "identity/browser-cookies/troubleshooting.md",
+          "start_line": 7,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "browser-cookies-decision",
+      "query": "Should session cookies be shared across all sibling subdomains?",
+      "relevant_passages": [
+        {
+          "path": "identity/browser-cookies/decision.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "browser-cookies-faq",
+      "query": "Does deleting a browser cookie invalidate a copied server session token?",
+      "relevant_passages": [
+        {
+          "path": "identity/browser-cookies/faq.md",
+          "start_line": 5,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "tls-certificates-guide",
+      "query": "How can a service replace its certificate without dropping existing requests?",
+      "relevant_passages": [
+        {
+          "path": "network/tls-certificates/guide.md",
+          "start_line": 5,
+          "end_line": 7
+        }
+      ]
+    },
+    {
+      "id": "tls-certificates-reference",
+      "query": "What does certificate_reload_interval_seconds configure?",
+      "relevant_passages": [
+        {
+          "path": "network/tls-certificates/reference.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "tls-certificates-troubleshooting",
+      "query": "Why does a trusted certificate still fail verification for an API hostname?",
+      "relevant_passages": [
+        {
+          "path": "network/tls-certificates/troubleshooting.md",
+          "start_line": 5,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "tls-certificates-decision",
+      "query": "Should a service send the root CA in its TLS certificate chain?",
+      "relevant_passages": [
+        {
+          "path": "network/tls-certificates/decision.md",
+          "start_line": 5,
+          "end_line": 11
+        }
+      ]
+    },
+    {
+      "id": "tls-certificates-faq",
+      "query": "Does a certificate reload immediately replace every established TLS session?",
+      "relevant_passages": [
+        {
+          "path": "network/tls-certificates/faq.MD",
+          "start_line": 5,
+          "end_line": 7
+        }
+      ]
+    },
+    {
+      "id": "dns-resolution-guide",
+      "query": "Why do some clients still reach an old endpoint after a DNS change?",
+      "relevant_passages": [
+        {
+          "path": "network/dns-resolution/guide.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "dns-resolution-reference",
+      "query": "What does negative_ttl_seconds control for DNS?",
+      "relevant_passages": [
+        {
+          "path": "network/dns-resolution/reference.md",
+          "start_line": 10,
+          "end_line": 12
+        }
+      ]
+    },
+    {
+      "id": "dns-resolution-troubleshooting",
+      "query": "Why does a service name resolve on the host but not inside a container?",
+      "relevant_passages": [
+        {
+          "path": "network/dns-resolution/troubleshooting.md",
+          "start_line": 7,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "dns-resolution-decision",
+      "query": "When should an alias use CNAME rather than duplicate address records?",
+      "relevant_passages": [
+        {
+          "path": "network/dns-resolution/decision.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "dns-resolution-faq",
+      "query": "Does successful DNS resolution mean the application is healthy?",
+      "relevant_passages": [
+        {
+          "path": "network/dns-resolution/faq.md",
+          "start_line": 5,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "kubernetes-probes-guide",
+      "query": "Which health probe should stop traffic without restarting a busy process?",
+      "relevant_passages": [
+        {
+          "path": "platform/kubernetes-probes/guide.md",
+          "start_line": 5,
+          "end_line": 7
+        }
+      ]
+    },
+    {
+      "id": "kubernetes-probes-reference",
+      "query": "What does startupProbe failureThreshold determine?",
+      "relevant_passages": [
+        {
+          "path": "platform/kubernetes-probes/reference.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "kubernetes-probes-troubleshooting",
+      "query": "Why does a deployment restart repeatedly during a temporary database outage?",
+      "relevant_passages": [
+        {
+          "path": "platform/kubernetes-probes/troubleshooting.md",
+          "start_line": 5,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "kubernetes-probes-decision",
+      "query": "Should readiness and liveness share exactly the same deep dependency check?",
+      "relevant_passages": [
+        {
+          "path": "platform/kubernetes-probes/decision.md",
+          "start_line": 5,
+          "end_line": 11
+        }
+      ]
+    },
+    {
+      "id": "kubernetes-probes-faq",
+      "query": "Does a ready container prove every user request will succeed?",
+      "relevant_passages": [
+        {
+          "path": "platform/kubernetes-probes/faq.md",
+          "start_line": 5,
+          "end_line": 7
+        }
+      ]
+    },
+    {
+      "id": "container-builds-guide",
+      "query": "How can a container build reuse dependency installation after source changes?",
+      "relevant_passages": [
+        {
+          "path": "platform/container-builds/guide.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "container-builds-reference",
+      "query": "What does image_digest pin that an image tag does not?",
+      "relevant_passages": [
+        {
+          "path": "platform/container-builds/reference.md",
+          "start_line": 10,
+          "end_line": 12
+        }
+      ]
+    },
+    {
+      "id": "container-builds-troubleshooting",
+      "query": "Why is a deleted build credential still visible in an image layer?",
+      "relevant_passages": [
+        {
+          "path": "platform/container-builds/troubleshooting.md",
+          "start_line": 7,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "container-builds-decision",
+      "query": "When should a multi-stage build keep tools out of the runtime image?",
+      "relevant_passages": [
+        {
+          "path": "platform/container-builds/decision.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "container-builds-faq",
+      "query": "Does a cache hit prove a container build is current and secure?",
+      "relevant_passages": [
+        {
+          "path": "platform/container-builds/faq.MD",
+          "start_line": 5,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "deployment-canary-guide",
+      "query": "How can a release be tested on a small traffic share before full rollout?",
+      "relevant_passages": [
+        {
+          "path": "delivery/deployment-canary/guide.md",
+          "start_line": 5,
+          "end_line": 7
+        }
+      ]
+    },
+    {
+      "id": "deployment-canary-reference",
+      "query": "What does canary_min_requests require before rollout promotion?",
+      "relevant_passages": [
+        {
+          "path": "delivery/deployment-canary/reference.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "deployment-canary-troubleshooting",
+      "query": "Why does a canary look healthy despite failures for one customer segment?",
+      "relevant_passages": [
+        {
+          "path": "delivery/deployment-canary/troubleshooting.md",
+          "start_line": 5,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "deployment-canary-decision",
+      "query": "Should a canary rollout also run a destructive database migration?",
+      "relevant_passages": [
+        {
+          "path": "delivery/deployment-canary/decision.md",
+          "start_line": 5,
+          "end_line": 11
+        }
+      ]
+    },
+    {
+      "id": "deployment-canary-faq",
+      "query": "Does routing traffic back undo records written by a bad release?",
+      "relevant_passages": [
+        {
+          "path": "delivery/deployment-canary/faq.md",
+          "start_line": 5,
+          "end_line": 7
+        }
+      ]
+    },
+    {
+      "id": "feature-flags-guide",
+      "query": "How can the same user stay in one percentage rollout cohort?",
+      "relevant_passages": [
+        {
+          "path": "delivery/feature-flags/guide.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "feature-flags-reference",
+      "query": "What does flag_snapshot_version record?",
+      "relevant_passages": [
+        {
+          "path": "delivery/feature-flags/reference.md",
+          "start_line": 10,
+          "end_line": 12
+        }
+      ]
+    },
+    {
+      "id": "feature-flags-troubleshooting",
+      "query": "Why does one request observe incompatible flag decisions across components?",
+      "relevant_passages": [
+        {
+          "path": "delivery/feature-flags/troubleshooting.md",
+          "start_line": 7,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "feature-flags-decision",
+      "query": "When should a feature flag be removed instead of kept as a permanent switch?",
+      "relevant_passages": [
+        {
+          "path": "delivery/feature-flags/decision.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "feature-flags-faq",
+      "query": "Does a disabled user-interface flag enforce API authorization?",
+      "relevant_passages": [
+        {
+          "path": "delivery/feature-flags/faq.md",
+          "start_line": 5,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "metrics-cardinality-guide",
+      "query": "How can request metrics avoid creating a time series for every user?",
+      "relevant_passages": [
+        {
+          "path": "observability/metrics-cardinality/guide.md",
+          "start_line": 5,
+          "end_line": 7
+        }
+      ]
+    },
+    {
+      "id": "metrics-cardinality-reference",
+      "query": "What does histogram_bucket_seconds configure?",
+      "relevant_passages": [
+        {
+          "path": "observability/metrics-cardinality/reference.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "metrics-cardinality-troubleshooting",
+      "query": "Why did metrics storage grow after adding a request ID label?",
+      "relevant_passages": [
+        {
+          "path": "observability/metrics-cardinality/troubleshooting.md",
+          "start_line": 5,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "metrics-cardinality-decision",
+      "query": "Should latency monitoring use an average or a histogram?",
+      "relevant_passages": [
+        {
+          "path": "observability/metrics-cardinality/decision.md",
+          "start_line": 5,
+          "end_line": 11
+        }
+      ]
+    },
+    {
+      "id": "metrics-cardinality-faq",
+      "query": "Does a counter decrease always mean fewer failures occurred?",
+      "relevant_passages": [
+        {
+          "path": "observability/metrics-cardinality/faq.MD",
+          "start_line": 5,
+          "end_line": 7
+        }
+      ]
+    },
+    {
+      "id": "trace-propagation-guide",
+      "query": "How can an operation be followed across HTTP services and queue workers?",
+      "relevant_passages": [
+        {
+          "path": "observability/trace-propagation/guide.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "trace-propagation-reference",
+      "query": "What information does traceparent carry?",
+      "relevant_passages": [
+        {
+          "path": "observability/trace-propagation/reference.md",
+          "start_line": 10,
+          "end_line": 12
+        }
+      ]
+    },
+    {
+      "id": "trace-propagation-troubleshooting",
+      "query": "Why does a background worker span appear unrelated to its publishing request?",
+      "relevant_passages": [
+        {
+          "path": "observability/trace-propagation/troubleshooting.md",
+          "start_line": 7,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "trace-propagation-decision",
+      "query": "When should tracing use span links instead of one parent span?",
+      "relevant_passages": [
+        {
+          "path": "observability/trace-propagation/decision.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "trace-propagation-faq",
+      "query": "Does a sampled-out trace mean the request never happened?",
+      "relevant_passages": [
+        {
+          "path": "observability/trace-propagation/faq.md",
+          "start_line": 5,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "log-redaction-guide",
+      "query": "How can logs retain useful request context without exposing authentication tokens?",
+      "relevant_passages": [
+        {
+          "path": "observability/log-redaction/guide.md",
+          "start_line": 5,
+          "end_line": 7
+        }
+      ]
+    },
+    {
+      "id": "log-redaction-reference",
+      "query": "What does redaction_field_paths contain?",
+      "relevant_passages": [
+        {
+          "path": "observability/log-redaction/reference.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "log-redaction-troubleshooting",
+      "query": "Why is a token still present despite a structured redaction rule?",
+      "relevant_passages": [
+        {
+          "path": "observability/log-redaction/troubleshooting.md",
+          "start_line": 5,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "log-redaction-decision",
+      "query": "Should logs preserve full request bodies for every failed API call?",
+      "relevant_passages": [
+        {
+          "path": "observability/log-redaction/decision.md",
+          "start_line": 5,
+          "end_line": 11
+        }
+      ]
+    },
+    {
+      "id": "log-redaction-faq",
+      "query": "Does deleting a local log file remove a secret already exported elsewhere?",
+      "relevant_passages": [
+        {
+          "path": "observability/log-redaction/faq.md",
+          "start_line": 5,
+          "end_line": 7
+        }
+      ]
+    },
+    {
+      "id": "python-packaging-guide",
+      "query": "How can a project keep installed Python dependencies separate from other projects?",
+      "relevant_passages": [
+        {
+          "path": "development/python-packaging/guide.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "python-packaging-reference",
+      "query": "What does requires-python in package metadata mean?",
+      "relevant_passages": [
+        {
+          "path": "development/python-packaging/reference.md",
+          "start_line": 10,
+          "end_line": 12
+        }
+      ]
+    },
+    {
+      "id": "python-packaging-troubleshooting",
+      "query": "Why does a Python import work in a terminal but fail in the editor?",
+      "relevant_passages": [
+        {
+          "path": "development/python-packaging/troubleshooting.md",
+          "start_line": 7,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "python-packaging-decision",
+      "query": "When should a local package be installed in editable mode?",
+      "relevant_passages": [
+        {
+          "path": "development/python-packaging/decision.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "python-packaging-faq",
+      "query": "Does a dependency lockfile guarantee identical behavior on every operating system?",
+      "relevant_passages": [
+        {
+          "path": "development/python-packaging/faq.MD",
+          "start_line": 5,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "javascript-modules-guide",
+      "query": "How does a Node package declare that its JavaScript files use ES modules?",
+      "relevant_passages": [
+        {
+          "path": "development/javascript-modules/guide.md",
+          "start_line": 5,
+          "end_line": 7
+        }
+      ]
+    },
+    {
+      "id": "javascript-modules-reference",
+      "query": "What does the exports map restrict for a Node package?",
+      "relevant_passages": [
+        {
+          "path": "development/javascript-modules/reference.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "javascript-modules-troubleshooting",
+      "query": "Why does a relative ES module import fail despite a matching file existing?",
+      "relevant_passages": [
+        {
+          "path": "development/javascript-modules/troubleshooting.md",
+          "start_line": 5,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "javascript-modules-decision",
+      "query": "When should a package publish separate import and require entry points?",
+      "relevant_passages": [
+        {
+          "path": "development/javascript-modules/decision.md",
+          "start_line": 5,
+          "end_line": 11
+        }
+      ]
+    },
+    {
+      "id": "javascript-modules-faq",
+      "query": "Does tree shaking remove every unused module automatically?",
+      "relevant_passages": [
+        {
+          "path": "development/javascript-modules/faq.md",
+          "start_line": 5,
+          "end_line": 7
+        }
+      ]
+    },
+    {
+      "id": "git-large-files-guide",
+      "query": "How can a repository track large binary assets without storing their full bytes in ordinary commits?",
+      "relevant_passages": [
+        {
+          "path": "development/git-large-files/guide.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "git-large-files-reference",
+      "query": "What does lfs_fetch_include select?",
+      "relevant_passages": [
+        {
+          "path": "development/git-large-files/reference.md",
+          "start_line": 10,
+          "end_line": 12
+        }
+      ]
+    },
+    {
+      "id": "git-large-files-troubleshooting",
+      "query": "Why does a build read a pointer text file instead of the expected binary model?",
+      "relevant_passages": [
+        {
+          "path": "development/git-large-files/troubleshooting.md",
+          "start_line": 7,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "git-large-files-decision",
+      "query": "Should generated binaries be stored in Git or a build artifact service?",
+      "relevant_passages": [
+        {
+          "path": "development/git-large-files/decision.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "git-large-files-faq",
+      "query": "Does moving a file to large-file tracking shrink all existing Git history?",
+      "relevant_passages": [
+        {
+          "path": "development/git-large-files/faq.md",
+          "start_line": 5,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "ci-artifacts-guide",
+      "query": "How can deployment use exactly the binary that passed CI tests?",
+      "relevant_passages": [
+        {
+          "path": "delivery/ci-artifacts/guide.md",
+          "start_line": 5,
+          "end_line": 7
+        }
+      ]
+    },
+    {
+      "id": "ci-artifacts-reference",
+      "query": "What does artifact_retention_days configure?",
+      "relevant_passages": [
+        {
+          "path": "delivery/ci-artifacts/reference.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "ci-artifacts-troubleshooting",
+      "query": "Why is a rollback impossible after the previous CI artifact expires?",
+      "relevant_passages": [
+        {
+          "path": "delivery/ci-artifacts/troubleshooting.md",
+          "start_line": 5,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "ci-artifacts-decision",
+      "query": "Should untrusted pull requests share a writable release dependency cache?",
+      "relevant_passages": [
+        {
+          "path": "delivery/ci-artifacts/decision.md",
+          "start_line": 5,
+          "end_line": 11
+        }
+      ]
+    },
+    {
+      "id": "ci-artifacts-faq",
+      "query": "Does a matching artifact digest prove who built the artifact?",
+      "relevant_passages": [
+        {
+          "path": "delivery/ci-artifacts/faq.MD",
+          "start_line": 5,
+          "end_line": 7
+        }
+      ]
+    },
+    {
+      "id": "filesystem-links-guide",
+      "query": "How can a documentation scan avoid following a link outside its selected root?",
+      "relevant_passages": [
+        {
+          "path": "filesystem/filesystem-links/guide.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "filesystem-links-reference",
+      "query": "What does allowed_extensions select in a document scanner?",
+      "relevant_passages": [
+        {
+          "path": "filesystem/filesystem-links/reference.md",
+          "start_line": 10,
+          "end_line": 12
+        }
+      ]
+    },
+    {
+      "id": "filesystem-links-troubleshooting",
+      "query": "Why does a discovered document disappear before it is loaded?",
+      "relevant_passages": [
+        {
+          "path": "filesystem/filesystem-links/troubleshooting.md",
+          "start_line": 7,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "filesystem-links-decision",
+      "query": "Should an index search reread every original document to return results?",
+      "relevant_passages": [
+        {
+          "path": "filesystem/filesystem-links/decision.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "filesystem-links-faq",
+      "query": "Does an absolute source path prove that a stored passage is current?",
+      "relevant_passages": [
+        {
+          "path": "filesystem/filesystem-links/faq.md",
+          "start_line": 5,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "unicode-search-guide",
+      "query": "Why can visually identical accented words have different byte sequences?",
+      "relevant_passages": [
+        {
+          "path": "text/unicode-search/guide.md",
+          "start_line": 5,
+          "end_line": 7
+        }
+      ]
+    },
+    {
+      "id": "unicode-search-reference",
+      "query": "What is the difference between NFC and NFKC normalization?",
+      "relevant_passages": [
+        {
+          "path": "text/unicode-search/reference.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "unicode-search-troubleshooting",
+      "query": "Why can a Japanese sentence fail word matching without spaces?",
+      "relevant_passages": [
+        {
+          "path": "text/unicode-search/troubleshooting.md",
+          "start_line": 5,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "unicode-search-decision",
+      "query": "Should search normalize stored original text or a separate retrieval representation?",
+      "relevant_passages": [
+        {
+          "path": "text/unicode-search/decision.md",
+          "start_line": 5,
+          "end_line": 11
+        }
+      ]
+    },
+    {
+      "id": "unicode-search-faq",
+      "query": "Does case-insensitive matching mean every language uses the same case rules?",
+      "relevant_passages": [
+        {
+          "path": "text/unicode-search/faq.md",
+          "start_line": 5,
+          "end_line": 7
+        }
+      ]
+    },
+    {
+      "id": "markdown-links-guide",
+      "query": "How should documentation refer to another file when the repository moves?",
+      "relevant_passages": [
+        {
+          "path": "documentation/markdown-links/guide.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "markdown-links-reference",
+      "query": "What does heading_anchor_policy define?",
+      "relevant_passages": [
+        {
+          "path": "documentation/markdown-links/reference.md",
+          "start_line": 10,
+          "end_line": 12
+        }
+      ]
+    },
+    {
+      "id": "markdown-links-troubleshooting",
+      "query": "Why does a link break only on a case-sensitive filesystem?",
+      "relevant_passages": [
+        {
+          "path": "documentation/markdown-links/troubleshooting.md",
+          "start_line": 7,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "markdown-links-decision",
+      "query": "When should a documentation reference link replace repeated inline URLs?",
+      "relevant_passages": [
+        {
+          "path": "documentation/markdown-links/decision.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "markdown-links-faq",
+      "query": "Does an HTTP 200 response prove a documentation link still points to the intended content?",
+      "relevant_passages": [
+        {
+          "path": "documentation/markdown-links/faq.MD",
+          "start_line": 5,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "csv-ingestion-guide",
+      "query": "How can a CSV reader handle commas embedded inside a field?",
+      "relevant_passages": [
+        {
+          "path": "data/csv-ingestion/guide.md",
+          "start_line": 5,
+          "end_line": 7
+        }
+      ]
+    },
+    {
+      "id": "csv-ingestion-reference",
+      "query": "What does csv_null_token distinguish from an empty field?",
+      "relevant_passages": [
+        {
+          "path": "data/csv-ingestion/reference.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "csv-ingestion-troubleshooting",
+      "query": "Why does the first CSV column name contain unexpected characters?",
+      "relevant_passages": [
+        {
+          "path": "data/csv-ingestion/troubleshooting.md",
+          "start_line": 5,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "csv-ingestion-decision",
+      "query": "Should spreadsheet-bound CSV values beginning with equals be emitted unchanged?",
+      "relevant_passages": [
+        {
+          "path": "data/csv-ingestion/decision.md",
+          "start_line": 5,
+          "end_line": 11
+        }
+      ]
+    },
+    {
+      "id": "csv-ingestion-faq",
+      "query": "Does successful CSV parsing prove the imported rows satisfy the data schema?",
+      "relevant_passages": [
+        {
+          "path": "data/csv-ingestion/faq.md",
+          "start_line": 5,
+          "end_line": 7
+        }
+      ]
+    },
+    {
+      "id": "timezone-scheduling-guide",
+      "query": "How should a scheduler store the time of an already completed event?",
+      "relevant_passages": [
+        {
+          "path": "data/timezone-scheduling/guide.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "timezone-scheduling-reference",
+      "query": "What does schedule_timezone specify for a recurring job?",
+      "relevant_passages": [
+        {
+          "path": "data/timezone-scheduling/reference.md",
+          "start_line": 10,
+          "end_line": 12
+        }
+      ]
+    },
+    {
+      "id": "timezone-scheduling-troubleshooting",
+      "query": "Why does a daily job run twice when local clocks move backward?",
+      "relevant_passages": [
+        {
+          "path": "data/timezone-scheduling/troubleshooting.md",
+          "start_line": 7,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "timezone-scheduling-decision",
+      "query": "Should a nonexistent local run time be skipped or shifted forward?",
+      "relevant_passages": [
+        {
+          "path": "data/timezone-scheduling/decision.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "timezone-scheduling-faq",
+      "query": "Does adding twenty-four hours to an instant preserve a daily local meeting time?",
+      "relevant_passages": [
+        {
+          "path": "data/timezone-scheduling/faq.md",
+          "start_line": 5,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "queue-and-stream",
+      "query": "How do queue workers and stream consumers avoid losing or repeating effects after a crash?",
+      "relevant_passages": [
+        {
+          "path": "messaging/queue-delivery/guide.md",
+          "start_line": 5,
+          "end_line": 8
+        },
+        {
+          "path": "messaging/stream-offsets/guide.md",
+          "start_line": 5,
+          "end_line": 7
+        }
+      ]
+    },
+    {
+      "id": "rollout-and-schema",
+      "query": "How should a canary release keep old and new database clients compatible during a column transition?",
+      "relevant_passages": [
+        {
+          "path": "delivery/deployment-canary/decision.md",
+          "start_line": 5,
+          "end_line": 11
+        },
+        {
+          "path": "database/schema-evolution/guide.md",
+          "start_line": 5,
+          "end_line": 7
+        }
+      ]
+    },
+    {
+      "id": "trace-and-metrics",
+      "query": "How can I follow a request across services without making request IDs metric labels?",
+      "relevant_passages": [
+        {
+          "path": "observability/trace-propagation/guide.md",
+          "start_line": 5,
+          "end_line": 8
+        },
+        {
+          "path": "observability/metrics-cardinality/guide.md",
+          "start_line": 5,
+          "end_line": 7
+        }
+      ]
+    },
+    {
+      "id": "cache-and-dns",
+      "query": "How do cached missing records behave when the record is created in an application cache versus DNS?",
+      "relevant_passages": [
+        {
+          "path": "storage/redis-cache/faq.md",
+          "start_line": 5,
+          "end_line": 7
+        },
+        {
+          "path": "network/dns-resolution/reference.md",
+          "start_line": 10,
+          "end_line": 12
+        }
+      ]
+    },
+    {
+      "id": "artifact-and-image",
+      "query": "How do immutable CI artifacts and container digests make deployment reproducible?",
+      "relevant_passages": [
+        {
+          "path": "delivery/ci-artifacts/guide.md",
+          "start_line": 5,
+          "end_line": 7
+        },
+        {
+          "path": "platform/container-builds/reference.md",
+          "start_line": 10,
+          "end_line": 12
+        }
+      ]
+    },
+    {
+      "id": "login-and-cookie",
+      "query": "How should a browser login correlate its redirect and keep the resulting session token out of script reads?",
+      "relevant_passages": [
+        {
+          "path": "identity/oauth-pkce/reference.md",
+          "start_line": 5,
+          "end_line": 8
+        },
+        {
+          "path": "identity/browser-cookies/guide.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "webhook-and-queue",
+      "query": "Why do verified webhooks and leased queue messages still need duplicate detection?",
+      "relevant_passages": [
+        {
+          "path": "api/webhook-signatures/faq.MD",
+          "start_line": 5,
+          "end_line": 9
+        },
+        {
+          "path": "messaging/queue-delivery/faq.md",
+          "start_line": 5,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "csv-and-unicode",
+      "query": "Which text boundary issues explain accented byte differences and an unexpected first CSV header?",
+      "relevant_passages": [
+        {
+          "path": "text/unicode-search/guide.md",
+          "start_line": 5,
+          "end_line": 7
+        },
+        {
+          "path": "data/csv-ingestion/troubleshooting.md",
+          "start_line": 5,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "backup-and-version",
+      "query": "How can I retain recoverable evidence when saving a live SQLite database and replacing a stored object?",
+      "relevant_passages": [
+        {
+          "path": "database/sqlite-wal/decision.md",
+          "start_line": 5,
+          "end_line": 11
+        },
+        {
+          "path": "storage/object-storage/guide.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "path-and-link",
+      "query": "How do a documentation scanner and portable Markdown links respect their filesystem boundaries?",
+      "relevant_passages": [
+        {
+          "path": "filesystem/filesystem-links/guide.md",
+          "start_line": 5,
+          "end_line": 8
+        },
+        {
+          "path": "documentation/markdown-links/guide.md",
+          "start_line": 5,
+          "end_line": 8
+        }
+      ]
+    }
+  ]
+}

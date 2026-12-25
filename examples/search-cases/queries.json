@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "name": "search-cases-v1",
+  "split": "development",
+  "corpus": {
+    "STOPWORDS.MD": "b01f88ea16d5fd85aefbcb9c3ce5481115e1ebf2ec734e064656db4a2f5814b4",
+    "database.md": "e1b0ce636b688b014e6a6b4105d13e5fc8ec23667a925005970addc9aabe3924",
+    "formatting.md": "acab48ab6523a751064d036376fba195ef1907f0a658602241b1fa4aceb65161",
+    "headings.md": "7cea91aecc8ea8568a0aed0b9714ad3cb38185898b1a75216ce78c5364d1a775",
+    "identifiers.md": "d8aa36b54e58daa3e59c8e81e487e71163b30825f63339f9d9d411a11833330b",
+    "orchard.md": "997fe83b5b319d498d45f46f1d40b996e2f7bc8ff702eceb7aed03a653a62b88",
+    "python.md": "97af86cd5b3f29c59b6f89ccd85ff526c7d8ed731255c956cd1bf5be93954aa5",
+    "sea.md": "2e2de22c40f45872995ae707adcf07fbe76e2581852646dd35a5897fd7527002"
+  },
+  "queries": [
+    {
+      "id": "safe-backup",
+      "query": "How can I copy a running database safely?",
+      "relevant_passages": [{"path": "database.md", "start_line": 13, "end_line": 16}]
+    },
+    {
+      "id": "rollback",
+      "query": "rollback",
+      "relevant_passages": [{"path": "database.md", "start_line": 3, "end_line": 6}]
+    },
+    {
+      "id": "reader-concurrency",
+      "query": "Can readers continue while a writer changes the database?",
+      "relevant_passages": [{"path": "database.md", "start_line": 8, "end_line": 11}]
+    },
+    {
+      "id": "python-identity",
+      "query": "Do these two variables refer to the same object?",
+      "relevant_passages": [{"path": "python.md", "start_line": 3, "end_line": 13}]
+    },
+    {
+      "id": "python-membership",
+      "query": "Which Python keyword checks membership in a collection?",
+      "relevant_passages": [{"path": "python.md", "start_line": 15, "end_line": 18}]
+    },
+    {
+      "id": "pear-ripening",
+      "query": "Which fruit continues to ripen after harvesting?",
+      "relevant_passages": [{"path": "orchard.md", "start_line": 8, "end_line": 10}]
+    },
+    {
+      "id": "credentials",
+      "query": "Where should secret values be kept when publishing a release?",
+      "relevant_passages": [{"path": "formatting.md", "start_line": 18, "end_line": 22}]
+    },
+    {
+      "id": "scheduler-status",
+      "query": "scheduler",
+      "relevant_passages": [{"path": "formatting.md", "start_line": 11, "end_line": 16}]
+    },
+    {
+      "id": "failed-verification",
+      "query": "Who should I contact if verification fails?",
+      "relevant_passages": [{"path": "headings.md", "start_line": 17, "end_line": 19}]
+    },
+    {
+      "id": "two-database-procedures",
+      "query": "SQLite rollback backup",
+      "relevant_passages": [
+        {"path": "database.md", "start_line": 3, "end_line": 6},
+        {"path": "database.md", "start_line": 13, "end_line": 16}
+      ]
+    }
+  ]
+}

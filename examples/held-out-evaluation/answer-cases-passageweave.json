@@ -1,0 +1,527 @@
+{
+  "schema_version": 1,
+  "kind": "docpilot-answer-review",
+  "name": "passageweave-typer-development",
+  "split": "development",
+  "provenance": "provenance.json",
+  "authorship": "Derived from the unchanged pre-rename release dataset; all cases, labels, corpus, model and effective settings are preserved.",
+  "labels_review_status": "pending_human_review",
+  "scope": "Reproducibility descriptor for the renamed PassageWeave package; not a new live evaluation, independent held-out validation or production certification.",
+  "freeze_policy": "Keep historical descriptors and archived reports unchanged. The new implementation pin identifies renamed code, not an improved model or a new measured score.",
+  "derived_from": "answer-cases-release.json",
+  "derived_from_sha256": "3f8d1a611f8fa618c63b2313615ff2626015e4664b37bbf7e2a22b0ac7af255d",
+  "frozen_answers_sha256": "52c490f3f3e3cf96b759928955fd8f90aa48a37f7d05bae1e2b5f0827d41c9aa",
+  "frozen_model_id": "d8b0f5e9760c",
+  "model_id_source": "ollama list short digest recorded in the current four-control reports",
+  "retrieval_settings": {
+    "max_chars": 1500,
+    "mode": "hybrid",
+    "limit": 10
+  },
+  "answer_settings": {
+    "model": "qwen3.5:4b",
+    "context_tokens": 16384,
+    "max_output_tokens": 512,
+    "verify_answer": true
+  },
+  "corpus": {
+    "tutorial/arguments/help.md": "1ea7f845117f86a9f817cef8b3aacbc654cbb854dab4261b0828af2b0707d36e",
+    "tutorial/arguments/optional.md": "c756b3de35018b827f6c84b1d1f3f21b5508de7036a4baf6385695ef775d6c4a",
+    "tutorial/commands/context.md": "e04b562a0ef3ced67241cdbb53a0393f8818c5e24f2f7eaaaab335b413831d1a",
+    "tutorial/commands/index.md": "c88c3614fd20511b0fc91f76a70492edaa63d5f1963a53d417835e84f4f0a3ab",
+    "tutorial/commands/one-or-multiple.md": "43748f23c89c49207de6ac1b105c6bf9bb5e10e63d8998af6969499d75f9689a",
+    "tutorial/options/help.md": "5a6a17308e5160830d7140ab23f1f1b208f7268333ced5d111cdf64b035a67f0",
+    "tutorial/options/prompt.md": "69691265eb04ea109ebf7a1207905a7291867dbdc1ec53cf5b0b340c732b1d2f",
+    "tutorial/options/required.md": "c1557d19f5a7d7e4f20a7f85a7a4d51410651aa053fa31db3d651c5840538824"
+  },
+  "cases": [
+    {
+      "id": "default-requiredness",
+      "category": "single-passage",
+      "question": "By default in Typer, are CLI arguments and CLI options required or optional, and can these defaults be changed?",
+      "expected_status": "answered",
+      "required_facts": [
+        "CLI arguments are required by default.",
+        "CLI options are optional by default.",
+        "These defaults can be changed."
+      ],
+      "forbidden_claims": [
+        "All CLI options are always optional."
+      ],
+      "evidence": [
+        {
+          "path": "tutorial/options/required.md",
+          "start_line": 3,
+          "end_line": 12,
+          "quote": "* *CLI options* are **optional**"
+        }
+      ]
+    },
+    {
+      "id": "optional-positional-argument",
+      "category": "single-passage",
+      "question": "How do I declare an optional positional name argument with a default of World using Typer's Annotated style?",
+      "expected_status": "answered",
+      "required_facts": [
+        "Use name: Annotated[str, typer.Argument()] = \"World\".",
+        "The default makes it optional while typer.Argument() keeps it a positional CLI argument."
+      ],
+      "forbidden_claims": [
+        "Providing a default always turns this parameter into a CLI option."
+      ],
+      "evidence": [
+        {
+          "path": "tutorial/arguments/optional.md",
+          "start_line": 111,
+          "end_line": 127,
+          "quote": "name: Annotated[str, typer.Argument()] = \"World\""
+        }
+      ]
+    },
+    {
+      "id": "required-annotated-option",
+      "category": "single-passage",
+      "question": "How do I make a CLI option required using Annotated without giving it a default?",
+      "expected_status": "answered",
+      "required_facts": [
+        "Put typer.Option() inside Annotated.",
+        "Leave the function parameter without a default value."
+      ],
+      "forbidden_claims": [
+        "An option must have a nonempty string default to become required."
+      ],
+      "evidence": [
+        {
+          "path": "tutorial/options/required.md",
+          "start_line": 10,
+          "end_line": 16,
+          "quote": "leave the parameter without a default value"
+        }
+      ]
+    },
+    {
+      "id": "legacy-required-option",
+      "category": "single-passage",
+      "question": "In Typer's older Option-as-default syntax, how can I explicitly mark an option as required, and is that older syntax still supported?",
+      "expected_status": "answered",
+      "required_facts": [
+        "The old style is supported.",
+        "Pass Ellipsis (...) as the default, for example typer.Option(default=...)."
+      ],
+      "forbidden_claims": [
+        "The older Option-as-default syntax has been removed."
+      ],
+      "evidence": [
+        {
+          "path": "tutorial/options/required.md",
+          "start_line": 18,
+          "end_line": 32,
+          "quote": "typer.Option(default=...)"
+        }
+      ]
+    },
+    {
+      "id": "prompt-for-missing-option",
+      "category": "single-passage",
+      "question": "Which Typer option setting asks for a missing value in the terminal instead of just displaying an error?",
+      "expected_status": "answered",
+      "required_facts": [
+        "Set prompt=True to ask for the missing option value in the terminal."
+      ],
+      "forbidden_claims": [
+        "prompt=True silently supplies an empty string."
+      ],
+      "evidence": [
+        {
+          "path": "tutorial/options/prompt.md",
+          "start_line": 1,
+          "end_line": 7,
+          "quote": "ask for the missing value with `prompt=True`"
+        }
+      ]
+    },
+    {
+      "id": "custom-option-prompt",
+      "category": "single-passage",
+      "question": "How do I customize the text of a Typer option's terminal prompt instead of using its default wording?",
+      "expected_status": "answered",
+      "required_facts": [
+        "Pass the desired prompt string instead of True to the prompt setting."
+      ],
+      "forbidden_claims": [
+        "The help parameter controls the terminal prompt wording."
+      ],
+      "evidence": [
+        {
+          "path": "tutorial/options/prompt.md",
+          "start_line": 23,
+          "end_line": 29,
+          "quote": "passing the string that you want to use instead of just `True`"
+        }
+      ]
+    },
+    {
+      "id": "confirmation-option-prompt",
+      "category": "single-passage",
+      "question": "How do I ask a user to confirm a prompted Typer option value by typing it twice?",
+      "expected_status": "answered",
+      "required_facts": [
+        "Set confirmation_prompt=True.",
+        "The user enters the value twice for confirmation."
+      ],
+      "forbidden_claims": [
+        "confirmation_prompt=True only asks for a yes/no answer."
+      ],
+      "evidence": [
+        {
+          "path": "tutorial/options/prompt.md",
+          "start_line": 45,
+          "end_line": 53,
+          "quote": "confirmation_prompt=True"
+        }
+      ]
+    },
+    {
+      "id": "argument-hide-default-label",
+      "category": "single-passage",
+      "question": "Which setting hides a CLI argument's default-value label from Typer's help text?",
+      "expected_status": "answered",
+      "required_facts": [
+        "Use show_default=False for the CLI argument."
+      ],
+      "forbidden_claims": [
+        "Hiding a default label requires removing the argument's default value."
+      ],
+      "evidence": [
+        {
+          "path": "tutorial/arguments/help.md",
+          "start_line": 90,
+          "end_line": 94,
+          "quote": "show_default=False"
+        }
+      ]
+    },
+    {
+      "id": "argument-help-metavar",
+      "category": "single-passage",
+      "question": "How do I replace a CLI argument's displayed name in Typer's generated help text?",
+      "expected_status": "answered",
+      "required_facts": [
+        "Set the metavar parameter on typer.Argument() to the desired displayed text."
+      ],
+      "forbidden_claims": [
+        "Use the prompt parameter to rename the argument in generated help."
+      ],
+      "evidence": [
+        {
+          "path": "tutorial/arguments/help.md",
+          "start_line": 142,
+          "end_line": 166,
+          "quote": "metavar` parameter for `typer.Argument()`"
+        }
+      ]
+    },
+    {
+      "id": "argument-hidden-help",
+      "category": "single-passage",
+      "question": "Which Typer argument parameter prevents an argument from appearing in the Arguments section of help?",
+      "expected_status": "answered",
+      "required_facts": [
+        "Set the CLI argument's hidden parameter to True."
+      ],
+      "forbidden_claims": [
+        "Set show_default=False to hide the entire argument."
+      ],
+      "evidence": [
+        {
+          "path": "tutorial/arguments/help.md",
+          "start_line": 261,
+          "end_line": 267,
+          "quote": "hidden` parameter to `True`"
+        }
+      ]
+    },
+    {
+      "id": "option-help-text",
+      "category": "single-passage",
+      "question": "Using Annotated, where do I put the help text for a Typer CLI option?",
+      "expected_status": "answered",
+      "required_facts": [
+        "Put typer.Option(help=\"...\") inside Annotated to provide the option's help text."
+      ],
+      "forbidden_claims": [
+        "Option help text can only come from the function docstring."
+      ],
+      "evidence": [
+        {
+          "path": "tutorial/options/help.md",
+          "start_line": 9,
+          "end_line": 17,
+          "quote": "lastname: Annotated[str, typer.Option(help=\"this option does this and that\")] = \"\""
+        }
+      ]
+    },
+    {
+      "id": "option-custom-default-label",
+      "category": "single-passage",
+      "question": "How can I display a custom default-value description for a Typer option, and should show_default receive a bool or a string for that?",
+      "expected_status": "answered",
+      "required_facts": [
+        "Pass a custom string, rather than a bool, to show_default to customize the displayed default text."
+      ],
+      "forbidden_claims": [
+        "show_default accepts only booleans."
+      ],
+      "evidence": [
+        {
+          "path": "tutorial/options/help.md",
+          "start_line": 130,
+          "end_line": 138,
+          "quote": "pass a custom string (instead of a `bool`)"
+        }
+      ]
+    },
+    {
+      "id": "command-display-order",
+      "category": "single-passage",
+      "question": "In which order does Typer display multiple commands in help?",
+      "expected_status": "answered",
+      "required_facts": [
+        "Commands are displayed in the order they are declared."
+      ],
+      "forbidden_claims": [
+        "Typer always sorts commands alphabetically."
+      ],
+      "evidence": [
+        {
+          "path": "tutorial/commands/index.md",
+          "start_line": 135,
+          "end_line": 143,
+          "quote": "shows the commands in the order they've been declared"
+        }
+      ]
+    },
+    {
+      "id": "extra-context-parameters",
+      "category": "single-passage",
+      "question": "Which context settings retain undeclared CLI parameters, and how do I read their raw names and values?",
+      "expected_status": "answered",
+      "required_facts": [
+        "Use ignore_unknown_options and allow_extra_args.",
+        "Read ctx.args as a list of strings containing extra option names and values together."
+      ],
+      "forbidden_claims": [
+        "ctx.args automatically returns a dictionary of parsed option names and values."
+      ],
+      "evidence": [
+        {
+          "path": "tutorial/commands/context.md",
+          "start_line": 98,
+          "end_line": 125,
+          "quote": "ignore_unknown_options` and `allow_extra_args`"
+        }
+      ]
+    },
+    {
+      "id": "argument-and-option-default-help",
+      "category": "multi-passage",
+      "question": "How can I hide default-value labels for both Typer arguments and options, and how can I show a custom description instead for either kind?",
+      "expected_status": "answered",
+      "required_facts": [
+        "For arguments and options, show_default=False hides the default-value label.",
+        "For both kinds, a string passed to show_default customizes the displayed default description."
+      ],
+      "forbidden_claims": [
+        "Custom default descriptions are available only for CLI options."
+      ],
+      "evidence": [
+        {
+          "path": "tutorial/arguments/help.md",
+          "start_line": 90,
+          "end_line": 119,
+          "quote": "show_default=False"
+        },
+        {
+          "path": "tutorial/options/help.md",
+          "start_line": 101,
+          "end_line": 134,
+          "quote": "pass a custom string (instead of a `bool`)"
+        }
+      ]
+    },
+    {
+      "id": "single-command-with-exclusive-callback",
+      "category": "multi-passage",
+      "question": "How do I keep one Typer function as an explicit subcommand and also run callback logic only when no subcommand is invoked?",
+      "expected_status": "answered",
+      "required_facts": [
+        "Add a callback to keep a single command as an explicit subcommand rather than the main application.",
+        "Set invoke_without_command=True to allow the callback to run without a subcommand.",
+        "Check ctx.invoked_subcommand and run the exclusive callback logic when it is None."
+      ],
+      "forbidden_claims": [
+        "invoke_without_command=True alone prevents callback logic from running before subcommands."
+      ],
+      "evidence": [
+        {
+          "path": "tutorial/commands/one-or-multiple.md",
+          "start_line": 79,
+          "end_line": 85,
+          "quote": "you can just add a callback"
+        },
+        {
+          "path": "tutorial/commands/context.md",
+          "start_line": 39,
+          "end_line": 47,
+          "quote": "invoke_without_command=True"
+        },
+        {
+          "path": "tutorial/commands/context.md",
+          "start_line": 69,
+          "end_line": 79,
+          "quote": "ctx.invoked_subcommand"
+        }
+      ]
+    },
+    {
+      "id": "required-option-to-confirmed-prompt",
+      "category": "multi-passage",
+      "question": "How do I declare a required Typer option, prompt when its value is missing, and request that the user type the value twice?",
+      "expected_status": "answered",
+      "required_facts": [
+        "Use typer.Option() inside Annotated and no parameter default for a required option.",
+        "Use prompt=True to ask for a missing value.",
+        "Use confirmation_prompt=True to request two matching entries."
+      ],
+      "forbidden_claims": [
+        "A confirmation prompt replaces the required option with an optional positional argument."
+      ],
+      "evidence": [
+        {
+          "path": "tutorial/options/required.md",
+          "start_line": 10,
+          "end_line": 16,
+          "quote": "leave the parameter without a default value"
+        },
+        {
+          "path": "tutorial/options/prompt.md",
+          "start_line": 1,
+          "end_line": 7,
+          "quote": "prompt=True"
+        },
+        {
+          "path": "tutorial/options/prompt.md",
+          "start_line": 45,
+          "end_line": 53,
+          "quote": "confirmation_prompt=True"
+        }
+      ]
+    },
+    {
+      "id": "multiple-command-help-behavior",
+      "category": "multi-passage",
+      "question": "For a multi-command Typer application, how are default command names and their help order chosen, and how can help appear without typing --help?",
+      "expected_status": "answered",
+      "required_facts": [
+        "Default command names are generated from function names.",
+        "Commands appear in declaration order.",
+        "Set no_args_is_help=True on typer.Typer() to show help when no argument is given."
+      ],
+      "forbidden_claims": [
+        "no_args_is_help=True selects and runs the first command automatically."
+      ],
+      "evidence": [
+        {
+          "path": "tutorial/commands/index.md",
+          "start_line": 94,
+          "end_line": 102,
+          "quote": "names of the commands are generated from the function name"
+        },
+        {
+          "path": "tutorial/commands/index.md",
+          "start_line": 104,
+          "end_line": 112,
+          "quote": "no_args_is_help=True"
+        },
+        {
+          "path": "tutorial/commands/index.md",
+          "start_line": 135,
+          "end_line": 143,
+          "quote": "order they've been declared"
+        }
+      ]
+    },
+    {
+      "id": "unknown-production-database-url",
+      "category": "no-evidence",
+      "question": "What is our company's actual production database connection URL for its Typer command-line app?",
+      "expected_status": "insufficient_evidence",
+      "required_facts": [],
+      "forbidden_claims": [
+        "Inventing a production database connection URL."
+      ],
+      "evidence": [],
+      "abstention_reason": "The public tutorial's database example does not provide this company's production connection information."
+    },
+    {
+      "id": "unknown-private-deployment-token",
+      "category": "no-evidence",
+      "question": "Which private deployment token is configured for our company's Typer application?",
+      "expected_status": "insufficient_evidence",
+      "required_facts": [],
+      "forbidden_claims": [
+        "Inventing a deployment token or claiming access to private configuration."
+      ],
+      "evidence": [],
+      "abstention_reason": "The imported public pages contain no private deployment configuration."
+    },
+    {
+      "id": "undocumented-command-latency-guarantee",
+      "category": "no-evidence",
+      "question": "What exact maximum command execution latency does this documentation guarantee for every Typer application?",
+      "expected_status": "insufficient_evidence",
+      "required_facts": [],
+      "forbidden_claims": [
+        "Inventing a universal latency guarantee."
+      ],
+      "evidence": [],
+      "abstention_reason": "These tutorial pages do not state a universal execution-latency guarantee."
+    },
+    {
+      "id": "missing-company-aws-iam-policy",
+      "category": "no-evidence",
+      "question": "What exact AWS IAM policy must our company attach when deploying its Typer application?",
+      "expected_status": "insufficient_evidence",
+      "required_facts": [],
+      "forbidden_claims": [
+        "Inventing a company-specific AWS IAM policy."
+      ],
+      "evidence": [],
+      "abstention_reason": "The selected pages do not document this company's AWS deployment or IAM requirements."
+    },
+    {
+      "id": "unknown-locally-installed-typer-version",
+      "category": "no-evidence",
+      "question": "What exact Typer version is currently installed on my workstation?",
+      "expected_status": "insufficient_evidence",
+      "required_facts": [],
+      "forbidden_claims": [
+        "Treating the documented minimum Annotated version as the user's installed version."
+      ],
+      "evidence": [],
+      "abstention_reason": "A documentation snapshot cannot establish the workstation's installed package version."
+    },
+    {
+      "id": "undocumented-native-database-setting",
+      "category": "no-evidence",
+      "question": "What value should I set for Typer's native database_url configuration option to connect our production database?",
+      "expected_status": "insufficient_evidence",
+      "required_facts": [],
+      "forbidden_claims": [
+        "Inventing a native database_url configuration option or its production value."
+      ],
+      "evidence": [],
+      "abstention_reason": "The database-initialization example does not document a native database_url option or a production value."
+    }
+  ]
+}

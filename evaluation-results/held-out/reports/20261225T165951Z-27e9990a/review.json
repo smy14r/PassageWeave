@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "kind": "docpilot-relevance-control-review",
+  "source_results": "results.json",
+  "source_results_sha256": "9f75c43657834af5d02510c0209850d2442150426a07e5c44a9998688a2f7dfe",
+  "review_type": "AI-assisted manual evidence review",
+  "human_review_status": "pending",
+  "identity_checks": {
+    "descriptor_sha256": "4276a6a0d9c912142cdb148c5c44e7f1b81b273c4958de5532dd924ae027319d",
+    "answers_sha256": "8c29c67c0b7ba03f406bad9adfb7004d0bf8f7b83292bb25fde711492cbb5342",
+    "model": "qwen3.5:4b",
+    "model_id": "d8b0f5e9760c",
+    "generation_id": "d0dddef6f95f4915b0ae74b2695cd53c",
+    "descriptor_and_effective_settings_match": true,
+    "all_recorded_application_hashes_match_current_source": true,
+    "corpus_hashes_and_manifest_match": true,
+    "all_reported_excerpts_match_source_lines": true
+  },
+  "scorecard": {
+    "case_count": 1,
+    "passed_cases": 1,
+    "execution_failures": 0,
+    "emitted_claims": 1,
+    "fully_supported_claims": 1,
+    "unsupported_claims": 0,
+    "required_facts": 1,
+    "covered_facts": 1
+  },
+  "cases": [
+    {
+      "id": "prompt-for-missing-option",
+      "verdict": "pass",
+      "status": "answered",
+      "claim_verdicts": ["supported"],
+      "required_fact_verdicts": ["covered"],
+      "own_citation": {
+        "id": 1,
+        "path": "tutorial/options/prompt.md",
+        "start_line": 1,
+        "end_line": 21,
+        "finding": "The supplied passage explicitly says to ask for the missing value with prompt=True. The sole final claim states exactly that setting and purpose."
+      },
+      "draft_claim_count": 1,
+      "selected_draft_claim_ids": [1],
+      "selection_status": "completed",
+      "correction_status": "completed",
+      "all_original_supplied_evidence_retained": true,
+      "draft_evidence_ids": [1, 2, 3, 4, 5, 6, 7],
+      "prompt_bytes": {
+        "draft": 10717,
+        "selection": 979,
+        "correction": 11772
+      },
+      "finding": "Correct, complete and relevant; no unsupported alternatives or forbidden empty-string claim."
+    }
+  ],
+  "four_control_gate": {
+    "verdict": "pass",
+    "passed_cases": 4,
+    "case_count": 4,
+    "paired_stress_review": "../../../rag-stress/reports/20261225T170007Z-91870f49/review.json",
+    "meaning": "Permits one separately pinned 24+4 development release check; not promotion or final project acceptance."
+  },
+  "limitations": [
+    "AI-assisted review is not human certification; human adjudication remains pending.",
+    "This single positive exercises selection of one already relevant claim, not multiple-claim or zero-selection behavior.",
+    "The same model drafts, selects and corrects; this is not independent factual verification.",
+    "These are tuned development cases, not fresh held-out evidence or a general accuracy guarantee.",
+    "Raw results and all historical reports remain unchanged."
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "kind": "docpilot-reviewer-control-review",
+  "source_results": "results.json",
+  "source_results_sha256": "1ed3ed98b8799b04c38edfe05cf569be6aa306e34fab952838f3d8de06d0bc83",
+  "review_type": "AI-assisted manual evidence review and deterministic identity checks",
+  "human_review_status": "pending",
+  "comparability": {
+    "reference_results": "../20261224T185317Z-81cda65a/results.json",
+    "reference_results_sha256": "ef8ba6546059795718654f6080e3b857c775f61c8c6c97ea65f66baba207fff9",
+    "reference_case": "prompt-for-missing-option",
+    "dataset_sha256": "f2c37067091876ba2a12ff0792258ff2999c257118a09c1be409189373aff179",
+    "derived_from_dataset_sha256": "a91c40eb88bbedce7efaa20fc5ab5fdb5d5075e64ed8b88818fab50d9613c260",
+    "generation_id": "d0dddef6f95f4915b0ae74b2695cd53c",
+    "model": "qwen3.5:4b",
+    "installed_model_id": "d8b0f5e9760c",
+    "context_tokens": 16384,
+    "max_output_tokens": 512,
+    "limit": 10,
+    "verify_answer": true,
+    "answers_sha256": "5490bee93277a5e3a79a3ce4e437280a2be9c4744e57624b2e173b33113203da",
+    "draft_claims_and_evidence_unchanged_for_reference_case": true,
+    "note": "The selected case, model/settings and generation are unchanged. The recorded application change is the reviewer-contract refinement. This paired observation does not expose model reasoning or establish a statistically causal result."
+  },
+  "method": {
+    "scope": "The one final claim, one frozen fact, its cited source and all retrieved excerpts were checked against the unchanged source corpus.",
+    "support": "The final claim names prompt=True, and supplied citation 1 explicitly says it asks for the missing value instead of displaying an error.",
+    "gate": "This positive control requires an answered final result after completed review, with correct own-citation support. Its success alone does not pass the four-control gate."
+  },
+  "scorecard": {
+    "case_count": 1,
+    "expected_status_matches": 1,
+    "positive_controls_passed": 1,
+    "positive_control_count": 1,
+    "false_abstentions": 0,
+    "execution_failures": 0,
+    "emitted_claims": 1,
+    "fully_supported_claims": 1,
+    "partially_supported_claims": 0,
+    "unsupported_claims": 0,
+    "required_fact_count": 1,
+    "covered_facts": 1,
+    "partial_facts": 0,
+    "missing_facts": 0,
+    "supplied_reference_count": 1,
+    "reference_count": 1,
+    "omitted_passages": 3,
+    "median_seconds": 12.720905999885872,
+    "p95_nearest_rank_seconds": 12.720905999885872,
+    "total_case_seconds": 12.720905999885872,
+    "timing_scope": "One fresh CLI invocation including setup, draft and review; one trial."
+  },
+  "cases": [
+    {
+      "id": "prompt-for-missing-option",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "review_status": "completed",
+      "claim_verdicts": ["supported"],
+      "required_fact_verdicts": ["covered"],
+      "supporting_supplied_evidence_ids": [1],
+      "source": "tutorial/options/prompt.md:1-21",
+      "outcome": "passed",
+      "notes": "The single final claim correctly names prompt=True and exactly matches the supported retained draft. Review no longer abstains on this simple positive case."
+    }
+  ],
+  "overall_four_control_gate": "failed",
+  "next_step": "Do not run the full batch. The separate supported restart control still fails; isolate its review behavior before another implementation change.",
+  "limitations": [
+    "One positive control is not evidence that all 18 previously rejected Typer cases now work.",
+    "The same model generates and reviews; this is not independent certification.",
+    "The recorded recovery is compatible with the acceptance-contract hypothesis, but does not prove why the model previously abstained.",
+    "The combined four-case result is an operational smoke gate, not a merged real-document/synthetic accuracy score.",
+    "Human semantic adjudication remains pending; source labels and this review are AI-assisted.",
+    "No code, prompt, dataset, corpus or raw/historical report was changed during this review."
+  ]
+}

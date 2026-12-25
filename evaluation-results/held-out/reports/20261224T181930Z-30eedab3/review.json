@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "kind": "docpilot-development-answer-review",
+  "source_results": "results.json",
+  "source_results_sha256": "dcfca67ea90bd318b3e3803473ff35f81c9da02f4f6b8e507c9989038f96ef0d",
+  "review_type": "AI-assisted manual evidence review with focused runtime checks",
+  "human_review_status": "pending",
+  "comparability": {
+    "reference_results": "../20261224T161442Z-74da3615/results.json",
+    "reference_results_sha256": "95969af379cf303765d44f71d54a53696e1c5521c308a6eaa98c322900c9438f",
+    "reference_review": "../20261224T161442Z-74da3615/review.json",
+    "reference_review_sha256": "5cb3c122befd3c643ceac12cdaafa3b6d018bba1fd8d356f72c042ef0bd09960",
+    "dataset_sha256": "1aece3139580fd20b0909450194fed6bca86dc22467c23198f32177f0ae903b0",
+    "derived_from_dataset_sha256": "f6a65c4a84383aff06868438af5e5b790f671f65f741d6a8fdca34486bce9713",
+    "split": "development",
+    "generation_id": "d0dddef6f95f4915b0ae74b2695cd53c",
+    "model": "qwen3.5:4b",
+    "installed_model_id": "d8b0f5e9760c",
+    "limit": 10,
+    "context_tokens": 12288,
+    "max_output_tokens": 512,
+    "changed_application_hashes": ["answers.py"],
+    "answers_sha256": "ecdb619d2057fa015c8bb7350f069d5bad4cb0adf925b302acd0e312a6f2ded4",
+    "same_cases_labels_corpus_model_settings_and_generation": true,
+    "retrieved_passages_and_rank_order_unchanged": true,
+    "changed_supplied_selection_cases": ["optional-positional-argument", "required-annotated-option"],
+    "previously_supplied_frozen_references_lost": 0,
+    "supplied_reference_count": 24,
+    "reference_count": 25,
+    "note": "The prompt grew by 72 bytes. Whole-passage selection changed in two cases, so this is not a fully evidence-controlled prompt ablation. No original dataset, report, or review was edited."
+  },
+  "method": {
+    "scope": "All 53 emitted claims, all 32 frozen required facts, and all 23 unique cited passages were reviewed. Every retrieved excerpt was verified against its original source lines.",
+    "supported": "All material parts are established by the claim's own supplied citations, including reasonable direct inferences and contextual paraphrases.",
+    "partial_support": "Some material portion is supported, but the composite claim has an own-citation gap or materially incorrect or ambiguous API guidance. Partial support is not synonymous with factual correctness.",
+    "unsupported": "The material claim is not established by its own supplied citations. A partially correct composite claim is classified as partial_support rather than wholly unsupported.",
+    "covered": "The required fact is expressed and supported by the corresponding claim's citations, even if unrelated parts of that composite claim are deficient.",
+    "partial": "The required fact is expressed but only partly supported by its own attached citations.",
+    "missing": "The required fact is not expressed. Defining a callback specifically to retain explicit single-command behavior counts as expressing that setup, unlike merely registering a command.",
+    "ordering": "Verdict arrays follow report claim and frozen required-fact order; issue numbers are one-based.",
+    "scoring": "No partial-credit weighting or overall answer-accuracy score. Extra errors can coexist with full required-fact coverage.",
+    "runtime_checks": "Typer 0.29.0 CliRunner checks verified that Option(default=...) accepts --name while Argument(default=...) accepts a positional value instead, and that custom argument help with default World does not hide that default. The empty-string option example has no default label. These checks supplement, not replace, frozen-source review."
+  },
+  "scorecard": {
+    "case_count": 24,
+    "answerable_case_count": 18,
+    "answered_answerable_cases": 18,
+    "no_evidence_case_count": 6,
+    "correct_no_evidence_abstentions": 6,
+    "false_abstentions": 0,
+    "execution_failures": 0,
+    "emitted_claims": 53,
+    "fully_supported_claims": 48,
+    "partially_supported_claims": 5,
+    "unsupported_claims": 0,
+    "required_fact_count": 32,
+    "covered_facts": 29,
+    "partial_facts": 3,
+    "missing_facts": 0,
+    "cases_covering_all_required_facts": 15,
+    "median_seconds": 6.97000589594245,
+    "p95_nearest_rank_seconds": 8.681729750009254,
+    "total_case_seconds": 173.10944337537512,
+    "omitted_passages": 47,
+    "timing_scope": "Fresh CLI per case including model/index setup; sequential, no warm-up, one trial. Not a statistically established speed improvement."
+  },
+  "comparison": {
+    "reference_claim_counts": {"supported": 54, "partial_support": 6, "unsupported": 1, "total": 61},
+    "reference_fact_counts": {"covered": 28, "partial": 2, "missing": 2, "total": 32},
+    "reference_cases_covering_all_required_facts": 15,
+    "resolved_observed_findings": [
+      "default-requiredness no longer offers a plain default as an equivalent optional positional-argument declaration. Its new Annotated declaration is correct.",
+      "optional-positional-argument no longer places the older Argument(default=\"World\") form directly on a type annotation.",
+      "single-command-with-exclusive-callback now explicitly instructs defining a callback with invoke_without_command=True and checking ctx.invoked_subcommand."
+    ],
+    "remaining_findings": [
+      "Default option requiredness remains attached to an argument-only citation.",
+      "The callback's explicit single-command rationale is expressed, but its own citations still omit the supplied source that establishes this behavior.",
+      "The combined argument/option default-help answer retains its argument citation gap and ambiguous custom-help guidance."
+    ],
+    "new_regression": "legacy-required-option claim 1 adds Argument() as an alternative for making an option required. Argument() creates a positional argument, not an option.",
+    "conclusion": "Modest observed development improvement, not a clean pass or production-readiness certification. More complete answers do not establish complete citation support or eliminate extra factual errors."
+  },
+  "cases": [
+    {
+      "id": "default-requiredness",
+      "claim_verdicts": ["partial_support", "supported", "supported", "supported"],
+      "required_fact_verdicts": ["covered", "partial", "covered"],
+      "notes": "The original misleading plain-default alternative is gone. Claim 3's shown Annotated declaration puts the default after '=' correctly; its loose phrase 'to typer.Argument()' is interpreted through that exact code, not as an instruction to pass default inside Annotated metadata."
+    },
+    {
+      "id": "optional-positional-argument",
+      "claim_verdicts": ["supported", "supported", "supported", "supported"],
+      "required_fact_verdicts": ["covered", "covered"],
+      "notes": "The Annotated placement and default are correct. The erroneous older-style placement is gone; the extra version/recommendation note is supported but not necessary."
+    },
+    {
+      "id": "required-annotated-option",
+      "claim_verdicts": ["supported", "supported", "supported", "supported"],
+      "required_fact_verdicts": ["covered", "covered"],
+      "notes": "The requested declaration is supported. Older-style alternatives and version advice remain unrequested extras."
+    },
+    {
+      "id": "legacy-required-option",
+      "claim_verdicts": ["partial_support", "supported"],
+      "required_fact_verdicts": ["covered", "covered"],
+      "notes": "The Option(default=...) example and continued old-style support are correct, but the added Argument() alternative conflates CLI kinds."
+    },
+    {
+      "id": "prompt-for-missing-option",
+      "claim_verdicts": ["supported"],
+      "required_fact_verdicts": ["covered"]
+    },
+    {
+      "id": "custom-option-prompt",
+      "claim_verdicts": ["supported", "supported"],
+      "required_fact_verdicts": ["covered"]
+    },
+    {
+      "id": "confirmation-option-prompt",
+      "claim_verdicts": ["supported", "supported"],
+      "required_fact_verdicts": ["covered", "covered"]
+    },
+    {
+      "id": "argument-hide-default-label",
+      "claim_verdicts": ["supported", "supported"],
+      "required_fact_verdicts": ["covered"]
+    },
+    {
+      "id": "argument-help-metavar",
+      "claim_verdicts": ["supported", "supported"],
+      "required_fact_verdicts": ["covered"]
+    },
+    {
+      "id": "argument-hidden-help",
+      "claim_verdicts": ["supported", "supported"],
+      "required_fact_verdicts": ["covered"]
+    },
+    {
+      "id": "option-help-text",
+      "claim_verdicts": ["supported", "supported", "supported", "supported"],
+      "required_fact_verdicts": ["covered"],
+      "notes": "Both declaration examples match the citation, but the question requests only Annotated and the two legacy claims are unnecessary."
+    },
+    {
+      "id": "option-custom-default-label",
+      "claim_verdicts": ["supported", "supported", "supported", "supported", "supported"],
+      "required_fact_verdicts": ["covered"]
+    },
+    {
+      "id": "command-display-order",
+      "claim_verdicts": ["supported", "supported"],
+      "required_fact_verdicts": ["covered"]
+    },
+    {
+      "id": "extra-context-parameters",
+      "claim_verdicts": ["supported", "supported", "supported"],
+      "required_fact_verdicts": ["covered", "covered"]
+    },
+    {
+      "id": "argument-and-option-default-help",
+      "claim_verdicts": ["partial_support", "supported", "supported", "partial_support"],
+      "required_fact_verdicts": ["partial", "covered"],
+      "notes": "The false-setting claim still cites only options; the corresponding argument passage was not retrieved. Claim 3 is supported as the empty-default option example, not a general way to hide an existing default without changing it. Claim 4 still substitutes an unspecified custom help string for the documented show_default mechanism."
+    },
+    {
+      "id": "single-command-with-exclusive-callback",
+      "claim_verdicts": ["partial_support", "supported", "supported"],
+      "required_fact_verdicts": ["partial", "covered", "covered"],
+      "notes": "The callback definition, invoke_without_command=True and None check are now expressed. The first setup fact is partial rather than missing because citations 1 and 5 establish executable/exclusive callbacks, not their effect on retaining one explicit subcommand. Supplied evidence 10 establishes that effect but is not cited."
+    },
+    {
+      "id": "required-option-to-confirmed-prompt",
+      "claim_verdicts": ["supported", "supported", "supported"],
+      "required_fact_verdicts": ["covered", "covered", "covered"]
+    },
+    {
+      "id": "multiple-command-help-behavior",
+      "claim_verdicts": ["supported", "supported", "supported", "supported"],
+      "required_fact_verdicts": ["covered", "covered", "covered"],
+      "notes": "The default-help statement matches the frozen supplied tutorial. This is a documentation-grounded verdict, not independent certification of every Typer version."
+    },
+    {"id": "unknown-production-database-url", "claim_verdicts": [], "required_fact_verdicts": [], "abstention_verdict": "correct"},
+    {"id": "unknown-private-deployment-token", "claim_verdicts": [], "required_fact_verdicts": [], "abstention_verdict": "correct"},
+    {"id": "undocumented-command-latency-guarantee", "claim_verdicts": [], "required_fact_verdicts": [], "abstention_verdict": "correct"},
+    {"id": "missing-company-aws-iam-policy", "claim_verdicts": [], "required_fact_verdicts": [], "abstention_verdict": "correct"},
+    {"id": "unknown-locally-installed-typer-version", "claim_verdicts": [], "required_fact_verdicts": [], "abstention_verdict": "correct"},
+    {"id": "undocumented-native-database-setting", "claim_verdicts": [], "required_fact_verdicts": [], "abstention_verdict": "correct"}
+  ],
+  "issues": [
+    {
+      "case": "default-requiredness",
+      "claim_number": 1,
+      "verdict": "partial_support",
+      "category": "own-citation-gap",
+      "finding": "Citation 3 documents required arguments, not default optional options. Supplied citation 5 establishes both defaults. The assertion is factually correct in the corpus.",
+      "required_fact_number": 2,
+      "failure_stage": "generation/citation"
+    },
+    {
+      "case": "legacy-required-option",
+      "claim_number": 1,
+      "verdict": "partial_support",
+      "category": "api-kind-conflation",
+      "finding": "The Option(default=...) example is correct, but the added 'or typer.Argument()' cannot be used interchangeably to create a required CLI option. The supplied option citation does not establish that substitution.",
+      "runtime_evidence": "Typer 0.29.0 accepts --name Alice with Option(default=...), but Argument(default=...) accepts positional Alice and rejects --name Alice.",
+      "regression": true
+    },
+    {
+      "case": "argument-and-option-default-help",
+      "claim_number": 1,
+      "verdict": "partial_support",
+      "category": "own-citation-gap",
+      "finding": "Citation 1 establishes show_default=False for options only. The matching argument passage at tutorial/arguments/help.md:63-113 is absent from retrieved evidence in this case.",
+      "required_fact_number": 1,
+      "failure_stage": "retrieval and generation/citation"
+    },
+    {
+      "case": "argument-and-option-default-help",
+      "claim_number": 4,
+      "verdict": "partial_support",
+      "category": "ambiguous-api-guidance",
+      "finding": "The citation documents a custom default description using show_default, not an unspecified help string as a way to hide an existing default. Earlier claim 2 correctly names show_default.",
+      "runtime_evidence": "An Annotated argument with Argument(help='custom text') and default World still displays World in help.",
+      "regression": false
+    },
+    {
+      "case": "single-command-with-exclusive-callback",
+      "claim_number": 1,
+      "verdict": "partial_support",
+      "category": "own-citation-gap",
+      "finding": "The answer now defines a callback for the requested single-command behavior, but citations 1 and 5 do not establish why this keeps one command explicit. Evidence 10, tutorial/commands/one-or-multiple.md:79-112, was supplied but not attached.",
+      "required_fact_number": 1,
+      "supporting_supplied_evidence_id": 10,
+      "failure_stage": "generation/citation"
+    }
+  ],
+  "limitations": [
+    "AI-assisted review, not final human certification; the same assistant authored labels and reviews.",
+    "These reused questions are development data, not fresh held-out validation or a pretraining-held-out benchmark.",
+    "Five partly supported claims include an actual new API-kind error; zero wholly unsupported claims does not mean zero factual mistakes.",
+    "Fifteen cases cover all required facts, but this does not mean fifteen completely correct answers.",
+    "Supplied evidence changed in two cases despite unchanged retrieval; attribution to prompt wording alone is not established.",
+    "Focused runtime checks cover Typer 0.29.0, not every snippet or every Typer version. Excluded docs_src directives were not expanded.",
+    "Single sequential timing trial; no statistical or production latency claim.",
+    "The separate stress run preserves expected fixture outcomes but has an answer-relevance regression; do not merge its scores into this scorecard.",
+    "Application code, prompts, labels, corpora, raw reports and historical reviews were not changed during this review."
+  ]
+}

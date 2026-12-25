@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/mkdocs/mkdocs",
+  "revision": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+  "committed_at": "2025-10-20T13:17:06Z",
+  "retrieved_on": "2026-12-24",
+  "license": "BSD-2-Clause",
+  "license_file": "LICENSE.txt",
+  "license_sha256": "26041bd625fc39411dc4b32748216236931c904adb90c2b3e0ba697090a5d54e",
+  "upstream_path_prefix": "docs/",
+  "modifications": "None. Selected Markdown files and LICENSE are byte-for-byte copies.",
+  "selection": "Introductory, configuration, authoring, theme, deployment, and plugin documentation. Release history, generated-only CLI/API pages, directory overview pages, assets, and source code are excluded.",
+  "upstream_git_blobs": {
+    "LICENSE": "7bb507395f28850a9b99d7f50c0deb356111960a",
+    "docs/dev-guide/plugins.md": "e0305c3c2526808633a54fa881ac9028c94134f6",
+    "docs/dev-guide/themes.md": "ea4b99111beb59911886686d97c0a4382287b9e2",
+    "docs/getting-started.md": "490b95d9cc2bf7bd00c4d6ac10861234b7874021",
+    "docs/index.md": "f796a05457415d650af52c2b6baf57eb0191036a",
+    "docs/user-guide/choosing-your-theme.md": "92d0eb653ee75fc95273175cad1c098e00b042f8",
+    "docs/user-guide/configuration.md": "5f925a9e3fe17c961fa647f9212fb1730edaa5ee",
+    "docs/user-guide/customizing-your-theme.md": "0b3357f0f5bb7dd7133fa935b86befc8ef2c31de",
+    "docs/user-guide/deploying-your-docs.md": "8224cb9ae007ba352435dc319f5a62579552a6f0",
+    "docs/user-guide/installation.md": "fbf0b91888997dd4350628d29efc18a78ff9cfe3",
+    "docs/user-guide/localizing-your-theme.md": "279f4a8edd1975558e496df8ae5a6f14c411b1f0",
+    "docs/user-guide/writing-your-docs.md": "8327b10782d35206deb902ffd0f2be9848991e78"
+  }
+}

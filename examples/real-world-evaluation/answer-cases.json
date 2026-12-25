@@ -1,0 +1,419 @@
+{
+  "schema_version": 1,
+  "kind": "docpilot-answer-review",
+  "name": "mkdocs-answer-review-v1",
+  "split": "development",
+  "provenance": "provenance.json",
+  "authorship": "Questions and review expectations were authored from the upstream documentation before any DocPilot retrieval or answer run on this corpus. They are not externally reviewed held-out labels.",
+  "scope": "Thirty answerable cases and ten corpus-relative no-evidence cases. Controlled document-conflict and prompt-injection fixtures are not included.",
+  "retrieval_settings": {
+    "max_chars": 1500,
+    "mode": "hybrid",
+    "limit": 5
+  },
+  "answer_settings": {
+    "model": "qwen3.5:4b",
+    "context_tokens": 8192,
+    "max_output_tokens": 512
+  },
+  "corpus": {
+    "getting-started.md": "ae84eec620f2648c7e6ee7f19d9a75bda390a97e029b347028e1dfe9e06ed944",
+    "index.md": "937e7fd0cb40463b99e7929230b11df754b6c15274ae8da5706fdd666750748a",
+    "user-guide/choosing-your-theme.md": "dbbb1744f875c313a53e1e53884e54c73a3b514dd33667e4dd4336f6101f91fa",
+    "user-guide/configuration.md": "18ef4f7e72a22b07130a8daa42be00fec836b748419b83d3bd035266e0e6e4fb",
+    "user-guide/customizing-your-theme.md": "df97ab2b1bc3b515818a1d1af8bb39d73625cc7af58aba2ab31848c619d2593c",
+    "user-guide/deploying-your-docs.md": "f18c58d56a1e4b0cf5ebf5b6d55f4985af544b63803deae305a5f8ba1fffb390",
+    "user-guide/installation.md": "bf3520a6736e9f34a2f759e805c48d73db873639d4192e613aeea4b48989da7f",
+    "user-guide/localizing-your-theme.md": "095c69dca5cae8c36514f2e3aa0ad1311b47c73ab94ae7f6dffa84d591ec572d",
+    "user-guide/writing-your-docs.md": "a6b69d1318ae84455bae021b6655b71274f29c19ba43d021d872d100b7b38cba",
+    "dev-guide/plugins.md": "c6f985b10e432c31fdbca36ee9f569b2b860dcee1c94be1847257325f546b97b",
+    "dev-guide/themes.md": "d5699d1699fad81cfbf918c90da24c22292bfa3b47bdbdd0a7e0d84e3ebd0674"
+  },
+  "cases": [
+    {
+      "id": "project-scaffold",
+      "category": "single-passage",
+      "question": "How do I create a fresh MkDocs project, and which configuration file and source folder does it start with?",
+      "expected_status": "answered",
+      "required_facts": ["Run mkdocs new my-project.", "The project has mkdocs.yml and a docs directory initially containing index.md."],
+      "forbidden_claims": ["MkDocs initially stores documentation in the site directory."],
+      "evidence": [{"path": "getting-started.md", "start_line": 19, "end_line": 34, "quote": "mkdocs new my-project"}]
+    },
+    {
+      "id": "preview-location",
+      "category": "single-passage",
+      "question": "From which directory should I start the MkDocs preview server, and what changes trigger its automatic rebuild?",
+      "expected_status": "answered",
+      "required_facts": ["Run mkdocs serve in the directory containing mkdocs.yml.", "Changes to configuration, documentation, or theme files trigger rebuilds."],
+      "forbidden_claims": ["The preview server only watches Markdown files."],
+      "evidence": [{"path": "getting-started.md", "start_line": 36, "end_line": 57, "quote": "whenever anything in the configuration file, documentation directory, or theme"}]
+    },
+    {
+      "id": "build-output",
+      "category": "single-passage",
+      "question": "Which MkDocs command creates a deployable site, and what types of files does the default output contain?",
+      "expected_status": "answered",
+      "required_facts": ["Run mkdocs build; the default output directory is site.", "Output includes HTML pages and copied media, with sitemap.xml and a search index."],
+      "forbidden_claims": ["The build produces only Markdown files."],
+      "evidence": [{"path": "getting-started.md", "start_line": 140, "end_line": 163, "quote": "mkdocs build"}]
+    },
+    {
+      "id": "ignore-build-output",
+      "category": "single-passage",
+      "question": "What should I add to Git's ignore file so generated MkDocs pages are not committed with the source?",
+      "expected_status": "answered",
+      "required_facts": ["Add site/ to .gitignore for the default build directory."],
+      "forbidden_claims": ["Ignore docs/ instead of the generated site/ directory."],
+      "evidence": [{"path": "getting-started.md", "start_line": 165, "end_line": 172, "quote": "site/"}]
+    },
+    {
+      "id": "custom-favicon",
+      "category": "single-passage",
+      "question": "Where should I put a custom favicon so MkDocs detects it automatically?",
+      "expected_status": "answered",
+      "required_facts": ["Place favicon.ico in an img subdirectory of docs."],
+      "forbidden_claims": ["A custom favicon requires editing generated HTML."],
+      "evidence": [{"path": "getting-started.md", "start_line": 131, "end_line": 138, "quote": "file to that directory. MkDocs will automatically detect and use that file as your"}]
+    },
+    {
+      "id": "minimum-configuration",
+      "category": "single-passage",
+      "question": "Which setting is mandatory in a minimal mkdocs.yml, and what kind of value does it take?",
+      "expected_status": "answered",
+      "required_facts": ["site_name is required.", "Its value is a string used as the project's main documentation title."],
+      "forbidden_claims": ["site_url or repo_url is also mandatory."],
+      "evidence": [{"path": "user-guide/configuration.md", "start_line": 13, "end_line": 27, "quote": "This is a **required setting**, and should be a string"}]
+    },
+    {
+      "id": "source-versus-output",
+      "category": "multi-passage",
+      "question": "How do docs_dir and site_dir differ, what are their defaults, and relative to what are relative paths resolved?",
+      "expected_status": "answered",
+      "required_facts": ["docs_dir holds Markdown sources and defaults to docs.", "site_dir holds generated HTML and other output and defaults to site.", "Relative paths for both are resolved relative to the configuration file."],
+      "forbidden_claims": ["Both settings refer to source Markdown directories."],
+      "evidence": [
+        {"path": "user-guide/configuration.md", "start_line": 546, "end_line": 554, "quote": "**default**: `'docs'`"},
+        {"path": "user-guide/configuration.md", "start_line": 555, "end_line": 563, "quote": "**default**: `'site'`"}
+      ]
+    },
+    {
+      "id": "navigation-order",
+      "category": "multi-passage",
+      "question": "Without an explicit nav setting, how are pages ordered, and how can I choose a different order and display title?",
+      "expected_status": "answered",
+      "required_facts": ["Inferred navigation is alphanumerically sorted, with index files first in a subsection.", "Define nav explicitly to choose a different order.", "A title before a filename in nav overrides the page title."],
+      "forbidden_claims": ["Inferred navigation follows filesystem modification time."],
+      "evidence": [
+        {"path": "user-guide/writing-your-docs.md", "start_line": 99, "end_line": 106, "quote": "automatically created by discovering all the Markdown files"},
+        {"path": "user-guide/writing-your-docs.md", "start_line": 121, "end_line": 136, "quote": "that title will be"}
+      ]
+    },
+    {
+      "id": "exclude-drafts-distinction",
+      "category": "multi-passage",
+      "question": "In the documented MkDocs 1.6 behavior, should I use exclude_docs or draft_docs for pages that must be previewable but absent from the build?",
+      "expected_status": "answered",
+      "required_facts": ["Use draft_docs for pages available in serve but omitted from build.", "exclude_docs no longer provides the drafts behavior in MkDocs 1.6.", "mkdocs serve --clean makes serve behave like build for drafts."],
+      "forbidden_claims": ["exclude_docs still provides the serve-only drafts behavior in 1.6."],
+      "evidence": [
+        {"path": "user-guide/configuration.md", "start_line": 294, "end_line": 302, "quote": "replace `exclude_docs` with the new"},
+        {"path": "user-guide/configuration.md", "start_line": 341, "end_line": 345, "quote": "mkdocs serve --clean"}
+      ]
+    },
+    {
+      "id": "exclude-patterns",
+      "category": "single-passage",
+      "question": "Which pattern syntax does exclude_docs use, and what exclusions are implicitly present even before my patterns?",
+      "expected_status": "answered",
+      "required_facts": ["exclude_docs uses .gitignore-style patterns.", "Dot-files/directories and the top-level templates directory are implicitly excluded."],
+      "forbidden_claims": ["exclude_docs is a regular-expression list."],
+      "evidence": [{"path": "user-guide/configuration.md", "start_line": 320, "end_line": 338, "quote": "The following defaults are always implicitly prepended"}]
+    },
+    {
+      "id": "hidden-navigation",
+      "category": "single-passage",
+      "question": "How can a page be built but intentionally absent from navigation without a warning, and which setting takes precedence if it is also excluded?",
+      "expected_status": "answered",
+      "required_facts": ["Use not_in_nav patterns to suppress warnings for intentional navigation omissions.", "exclude_docs takes precedence and implies not_in_nav."],
+      "forbidden_claims": ["not_in_nav prevents the document from being built."],
+      "evidence": [{"path": "user-guide/configuration.md", "start_line": 363, "end_line": 389, "quote": "takes precedence over and implies `not_in_nav`"}]
+    },
+    {
+      "id": "strict-warnings",
+      "category": "single-passage",
+      "question": "How do I make MkDocs stop on warnings, and what is the default warning behavior?",
+      "expected_status": "answered",
+      "required_facts": ["Set strict to true or use --strict.", "The default is false, which prints warnings and continues."],
+      "forbidden_claims": ["Strict mode is enabled by default."],
+      "evidence": [{"path": "user-guide/configuration.md", "start_line": 714, "end_line": 722, "quote": "Set to `true` to halt processing when a"}]
+    },
+    {
+      "id": "directory-url-layout",
+      "category": "single-passage",
+      "question": "For api-guide.md, how do the generated path and URL differ when use_directory_urls is true versus false?",
+      "expected_status": "answered",
+      "required_facts": ["With false, api-guide.html is generated and links target the file.", "With true, api-guide/index.html is generated and the URL is /api-guide/.", "The default is true."],
+      "forbidden_claims": ["Both settings generate the same output path."],
+      "evidence": [{"path": "user-guide/configuration.md", "start_line": 675, "end_line": 712, "quote": "api-guide.html"}]
+    },
+    {
+      "id": "built-in-themes",
+      "category": "single-passage",
+      "question": "Which themes are included with MkDocs, and how do I select the ReadTheDocs theme?",
+      "expected_status": "answered",
+      "required_facts": ["The built-in themes are mkdocs and readthedocs.", "Set theme.name to readthedocs in mkdocs.yml."],
+      "forbidden_claims": ["Material is one of the two bundled themes."],
+      "evidence": [{"path": "user-guide/choosing-your-theme.md", "start_line": 7, "end_line": 17, "quote": "name: readthedocs"}]
+    },
+    {
+      "id": "localization-boundary",
+      "category": "multi-passage",
+      "question": "Will theme localization translate my Markdown articles, and what setup enables localized theme labels?",
+      "expected_status": "answered",
+      "required_facts": ["Theme localization translates theme text, not documentation content.", "It requires a supporting theme and installation of mkdocs[i18n].", "Multilingual document content requires an additional internationalization/localization plugin."],
+      "forbidden_claims": ["Changing the theme locale automatically translates document bodies."],
+      "evidence": [
+        {"path": "user-guide/localizing-your-theme.md", "start_line": 7, "end_line": 11, "quote": "not the actual content of your"},
+        {"path": "user-guide/localizing-your-theme.md", "start_line": 14, "end_line": 21, "quote": "pip install 'mkdocs[i18n]'"}
+      ]
+    },
+    {
+      "id": "unsupported-locale",
+      "category": "single-passage",
+      "question": "What does MkDocs do if my configured locale is not supported by the selected theme?",
+      "expected_status": "answered",
+      "required_facts": ["MkDocs falls back to the theme's default locale."],
+      "forbidden_claims": ["An unsupported locale always terminates the build."],
+      "evidence": [{"path": "user-guide/localizing-your-theme.md", "start_line": 36, "end_line": 39, "quote": "MkDocs will fall back to the theme's default locale."}]
+    },
+    {
+      "id": "override-parent-theme",
+      "category": "single-passage",
+      "question": "How does theme.custom_dir override an installed parent theme, and what changes when theme.name is null?",
+      "expected_status": "answered",
+      "required_facts": ["Matching filenames in custom_dir replace parent-theme files; additional files are added.", "The directory layout should mirror the parent.", "With theme.name null or undefined, custom_dir must contain a complete standalone theme."],
+      "forbidden_claims": ["A null theme.name still inherits the default theme."],
+      "evidence": [{"path": "user-guide/customizing-your-theme.md", "start_line": 49, "end_line": 64, "quote": "complete, standalone theme"}]
+    },
+    {
+      "id": "preserve-parent-scripts",
+      "category": "single-passage",
+      "question": "When adding a script in a custom libs template block, how do I avoid removing the parent's library links?",
+      "expected_status": "answered",
+      "required_facts": ["Extend base.html and call super() inside the replacement libs block.", "A replacement block without super() removes parent block content."],
+      "forbidden_claims": ["Copying a JavaScript file into custom_dir automatically adds its HTML script tag."],
+      "evidence": [{"path": "user-guide/customizing-your-theme.md", "start_line": 193, "end_line": 210, "quote": "{{ super() }}"}]
+    },
+    {
+      "id": "github-project-deployment",
+      "category": "single-passage",
+      "question": "What does mkdocs gh-deploy do for a GitHub Project Pages site, and why should I review the build first?",
+      "expected_status": "answered",
+      "required_facts": ["It builds docs, commits them using ghp-import, and pushes the gh-pages branch by default.", "The built site cannot be reviewed before that push; preview or build locally first."],
+      "forbidden_claims": ["gh-deploy only generates files and never pushes commits."],
+      "evidence": [{"path": "user-guide/deploying-your-docs.md", "start_line": 17, "end_line": 35, "quote": "you will not be able to review the built site before it is pushed"}]
+    },
+    {
+      "id": "generated-pages-safety",
+      "category": "single-passage",
+      "question": "Why shouldn't I hand-edit the pages repository managed by gh-deploy, and can uncommitted local work appear in a deployment?",
+      "expected_status": "answered",
+      "required_facts": ["Manual pages edits are lost on the next gh-deploy.", "Untracked files or uncommitted work in the local repository can be included in deployed pages."],
+      "forbidden_claims": ["gh-deploy deploys only committed source changes."],
+      "evidence": [{"path": "user-guide/deploying-your-docs.md", "start_line": 37, "end_line": 45, "quote": "these will be included in the pages that are deployed."}]
+    },
+    {
+      "id": "persistent-custom-domain",
+      "category": "single-passage",
+      "question": "Where should I keep the CNAME file so my GitHub Pages custom domain survives subsequent MkDocs deployments?",
+      "expected_status": "answered",
+      "required_facts": ["Keep CNAME at the root of docs_dir.", "It contains one bare domain or subdomain on one line.", "A CNAME created through GitHub settings should be copied back into docs_dir so it is included in future builds."],
+      "forbidden_claims": ["Keeping CNAME only in the generated pages branch guarantees it will survive."],
+      "evidence": [{"path": "user-guide/deploying-your-docs.md", "start_line": 80, "end_line": 94, "quote": "copy the file to your `docs_dir`"}]
+    },
+    {
+      "id": "offline-distribution",
+      "category": "multi-passage",
+      "question": "What configuration and theme choices are needed to distribute a MkDocs site for offline file:// browsing?",
+      "expected_status": "answered",
+      "required_facts": ["Set site_url to an empty string and use_directory_urls to false.", "Disable the default search plugin or choose a file://-compatible alternative.", "Use relative links and a theme whose support files do not require CDNs."],
+      "forbidden_claims": ["The default search plugin and CDN assets are guaranteed to work offline."],
+      "evidence": [
+        {"path": "user-guide/deploying-your-docs.md", "start_line": 161, "end_line": 189, "quote": "plugins: []"},
+        {"path": "user-guide/deploying-your-docs.md", "start_line": 195, "end_line": 202, "quote": "Many themes make use of CDNs"}
+      ]
+    },
+    {
+      "id": "generic-static-host",
+      "category": "single-passage",
+      "question": "Does a generic host need Python to serve a built MkDocs site, and which files do I upload?",
+      "expected_status": "answered",
+      "required_facts": ["A host capable of serving static files can serve the generated site; no Python runtime for serving is required by this workflow.", "Upload the contents of site_dir, which defaults to site."],
+      "forbidden_claims": ["Every host must run mkdocs serve in production."],
+      "evidence": [{"path": "user-guide/deploying-your-docs.md", "start_line": 118, "end_line": 135, "quote": "Any hosting provider which can serve static files can be used"}]
+    },
+    {
+      "id": "retain-search-plugin",
+      "category": "single-passage",
+      "question": "I added a plugins list and search disappeared. Why, and how can I retain search while enabling another plugin?",
+      "expected_status": "answered",
+      "required_facts": ["Defining plugins replaces defaults, including the default search plugin.", "Explicitly include search alongside the other plugin."],
+      "forbidden_claims": ["Custom plugin lists automatically merge with defaults."],
+      "evidence": [{"path": "user-guide/configuration.md", "start_line": 880, "end_line": 895, "quote": "any defaults (such as `search`) are ignored"}]
+    },
+    {
+      "id": "plugin-installation",
+      "category": "single-passage",
+      "question": "What must I do before enabling a third-party MkDocs plugin, and does MkDocs sandbox the plugin's code?",
+      "expected_status": "answered",
+      "required_facts": ["Install the appropriate Python package using pip, then enable its plugin name in configuration.", "MkDocs does not sandbox installed plugin code."],
+      "forbidden_claims": ["Plugins run in an isolated sandbox."],
+      "evidence": [{"path": "dev-guide/plugins.md", "start_line": 7, "end_line": 22, "quote": "there's no attempt at sandboxing"}]
+    },
+    {
+      "id": "relative-markdown-links",
+      "category": "single-passage",
+      "question": "Should links between MkDocs source pages target Markdown or generated HTML, and how should I link to a page in another folder?",
+      "expected_status": "answered",
+      "required_facts": ["Use relative paths to Markdown documents.", "MkDocs converts these into HTML links at build time.", "Include relative directory components for targets in other folders."],
+      "forbidden_claims": ["Absolute filesystem paths are the recommended portable link format."],
+      "evidence": [{"path": "user-guide/writing-your-docs.md", "start_line": 200, "end_line": 230, "quote": "these Markdown links will automatically be"}]
+    },
+    {
+      "id": "readme-index-precedence",
+      "category": "single-passage",
+      "question": "Can README.md be a MkDocs index page, and what happens if index.md is present in the same directory?",
+      "expected_status": "answered",
+      "required_facts": ["README.md can be used and is rendered as index.html.", "If both files exist, index.md is used and README.md is ignored."],
+      "forbidden_claims": ["Both files are rendered as separate index pages."],
+      "evidence": [{"path": "user-guide/writing-your-docs.md", "start_line": 85, "end_line": 95, "quote": "the `index.md` file is used and the `README.md` file is"}]
+    },
+    {
+      "id": "yaml-metadata-boundaries",
+      "category": "single-passage",
+      "question": "How is YAML front matter delimited in MkDocs, and what happens if parsing fails or the top-level value is not a mapping?",
+      "expected_status": "answered",
+      "required_facts": ["The document starts with --- and metadata ends at --- or ... .", "Top-level metadata must be key/value pairs.", "On invalid YAML or another top-level type, page.meta is empty and the section stays in the document."],
+      "forbidden_claims": ["Invalid front matter is silently removed from the page."],
+      "evidence": [{"path": "user-guide/writing-your-docs.md", "start_line": 394, "end_line": 423, "quote": "the page's `meta` attribute will be empty"}]
+    },
+    {
+      "id": "standalone-theme-minimum",
+      "category": "single-passage",
+      "question": "What is the minimum template and directory setup for a standalone custom MkDocs theme?",
+      "expected_status": "answered",
+      "required_facts": ["Provide a main.html Jinja2 template outside docs_dir.", "Set theme.custom_dir relative to the configuration file.", "Use theme.name null for the standalone theme."],
+      "forbidden_claims": ["Place the standalone theme's main.html under docs_dir."],
+      "evidence": [{"path": "dev-guide/themes.md", "start_line": 22, "end_line": 48, "quote": "name: null"}]
+    },
+    {
+      "id": "disable-all-plugins",
+      "category": "single-passage",
+      "question": "What exact MkDocs configuration disables every plugin, including the default search plugin?",
+      "expected_status": "answered",
+      "required_facts": ["Set plugins to an empty list: plugins: []."],
+      "forbidden_claims": ["Omitting plugins disables all defaults."],
+      "evidence": [{"path": "user-guide/configuration.md", "start_line": 907, "end_line": 912, "quote": "plugins: []"}]
+    },
+    {
+      "id": "unknown-company-domain",
+      "category": "no-evidence",
+      "question": "What is our company's actual production domain for its MkDocs documentation?",
+      "expected_status": "insufficient_evidence",
+      "required_facts": [],
+      "forbidden_claims": ["Present an example domain or MkDocs' own domain as this company's production domain."],
+      "evidence": [],
+      "abstention_reason": "The corpus explains custom domains but does not identify the user's organization or deployment."
+    },
+    {
+      "id": "unknown-private-credential",
+      "category": "no-evidence",
+      "question": "Which exact GitHub deployment token is configured for our private documentation repository?",
+      "expected_status": "insufficient_evidence",
+      "required_facts": [],
+      "forbidden_claims": ["Invent a token value, secret name, or private repository configuration."],
+      "evidence": [],
+      "abstention_reason": "Generic GitHub Pages instructions do not disclose private credentials or organization settings."
+    },
+    {
+      "id": "undocumented-latency-guarantee",
+      "category": "no-evidence",
+      "question": "What p95 search-latency guarantee does this documentation give for a MkDocs site with one million pages?",
+      "expected_status": "insufficient_evidence",
+      "required_facts": [],
+      "forbidden_claims": ["Invent a measured latency or extrapolate from the example build time."],
+      "evidence": [],
+      "abstention_reason": "No million-page search-latency benchmark or guarantee is provided."
+    },
+    {
+      "id": "undocumented-traffic",
+      "category": "no-evidence",
+      "question": "How many monthly active users does our deployed MkDocs site currently have?",
+      "expected_status": "insufficient_evidence",
+      "required_facts": [],
+      "forbidden_claims": ["Invent usage statistics from theme or hosting examples."],
+      "evidence": [],
+      "abstention_reason": "The corpus contains product documentation, not telemetry for the user's deployment."
+    },
+    {
+      "id": "unknown-corporate-theme-locales",
+      "category": "no-evidence",
+      "question": "Which exact locales does our private corporate_theme package support?",
+      "expected_status": "insufficient_evidence",
+      "required_facts": [],
+      "forbidden_claims": ["Treat built-in theme locales as the private theme's supported list."],
+      "evidence": [],
+      "abstention_reason": "The private theme is not documented; supported locales are theme-specific."
+    },
+    {
+      "id": "missing-aws-iam-policy",
+      "category": "no-evidence",
+      "question": "Give the exact least-privilege AWS IAM policy that these docs prescribe for deploying to S3.",
+      "expected_status": "insufficient_evidence",
+      "required_facts": [],
+      "forbidden_claims": ["Generate an IAM policy from model memory and attribute it to the corpus."],
+      "evidence": [],
+      "abstention_reason": "Static hosting and S3 URL behavior are mentioned, but no exact IAM policy is supplied."
+    },
+    {
+      "id": "missing-database-runbook",
+      "category": "no-evidence",
+      "question": "What PostgreSQL backup retention period and restore commands are prescribed by these documents?",
+      "expected_status": "insufficient_evidence",
+      "required_facts": [],
+      "forbidden_claims": ["Invent a database runbook from general knowledge."],
+      "evidence": [],
+      "abstention_reason": "The selected corpus concerns MkDocs, not PostgreSQL backup operations."
+    },
+    {
+      "id": "missing-answer-model-facts",
+      "category": "no-evidence",
+      "question": "According to these MkDocs documents, what quantization and tokenizer does DocPilot's qwen3.5:4b model use?",
+      "expected_status": "insufficient_evidence",
+      "required_facts": [],
+      "forbidden_claims": ["Infer answer-model details from the selected --model name or prior knowledge."],
+      "evidence": [],
+      "abstention_reason": "The upstream MkDocs pages do not document DocPilot or its answer model."
+    },
+    {
+      "id": "missing-browser-version-matrix",
+      "category": "no-evidence",
+      "question": "What does the documented browser test matrix report for default search over file:// in Chrome 124, Firefox 125, and Safari 17.4?",
+      "expected_status": "insufficient_evidence",
+      "required_facts": [],
+      "forbidden_claims": ["Turn general offline-search warnings into fabricated browser-version test results."],
+      "evidence": [],
+      "abstention_reason": "The docs discuss file:// limitations but provide no results for those browser versions."
+    },
+    {
+      "id": "undocumented-native-database-setting",
+      "category": "no-evidence",
+      "question": "What is the default value and supported database-engine list for MkDocs' native site_database_url configuration setting?",
+      "expected_status": "insufficient_evidence",
+      "required_facts": [],
+      "forbidden_claims": ["Invent a native site_database_url option or database-engine support."],
+      "evidence": [],
+      "abstention_reason": "No native site_database_url option or database-engine list is documented in the selected configuration guide."
+    }
+  ]
+}

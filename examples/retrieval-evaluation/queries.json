@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "name": "technical-retrieval-v1",
+  "split": "development",
+  "corpus": {
+    "authentication.md": "d4074a48abdc53cba08b8284ae7377359b84c9eb5a689ea4db67a9fcbbe9099d",
+    "authorization.md": "69e024c0c2b184b335e93ed9ec50d9a8a3d7cb3a1817147775476768271ecc69",
+    "cache-expiration.md": "832c9e792c52a82486e02e55a76d9d30b37408d8fd0b1d5610bf40e3e48b473a",
+    "cache-invalidation.md": "2bb082e19a971112ec037a95628aeae571e20ad6ee32132364c862cf5b52181c",
+    "database-backup.md": "a8b0be15f4e00b2c22d07a06629e21cdadd4e5a07a2ef8142146d4bac950ac99",
+    "database-migrations.md": "6dcd429f2b01a358538ae2d4ee41b293e3275dff6f22aeff7267b09df56aff14",
+    "database-recovery.md": "e9e885d2ae25f023e9e3bfd9db0dde68a48a8486a342d213819684139d12a98a",
+    "deployment.md": "ac554dd0be812304c07f9fc8529ff9bbee46791eb3a998ce28f161e0c3e7ce8b",
+    "health-checks.md": "b634a054e0f0ad05a97426398344400b044214ecd107d949d750b9f4a337090f",
+    "network-timeouts.md": "8d7b0c9fab8d22b1d738b0be6455f1cb3a9f6ed41203eddff957a7bea4bda6dd",
+    "observability.md": "ae011a0a59a8c26a62a827c780ddd90b8d2c95b132f637011ebf4081675dcc27",
+    "pagination.md": "86cdee1b4ee000627fa2aebc71993feafdf0ad5a94d8bca55351c151524cc026",
+    "queue-delivery.md": "978e642511834f86de2be04609f74d64d02239518a1c25186a3906c74dc598bf",
+    "queue-retries.md": "b5d62c40ed0f4a618a34e28b4c723fc4b7f168c8f739e109667356c568374b18",
+    "rate-limits.md": "694753480eb77514d3f06f4489e86da49fa832aad6d157ce9a13f5d76f600477",
+    "secrets.md": "c299dda06b31260c441ec28a460397ea7dcaf4bc5aacf90a2072f9255a393d47"
+  },
+  "queries": [
+    {
+      "id": "live-copy",
+      "query": "How can I safely copy SQLite without stopping active writes?",
+      "relevant_passages": [{"path": "database-backup.md", "start_line": 3, "end_line": 6}]
+    },
+    {
+      "id": "prove-restoration",
+      "query": "How do I prove a saved database copy can actually be restored?",
+      "relevant_passages": [{"path": "database-backup.md", "start_line": 8, "end_line": 11}]
+    },
+    {
+      "id": "before-deletion",
+      "query": "How can I return the database to the moment before somebody deleted records?",
+      "relevant_passages": [{"path": "database-recovery.md", "start_line": 3, "end_line": 6}]
+    },
+    {
+      "id": "loss-versus-duration",
+      "query": "Which recovery objective limits lost data and which limits downtime?",
+      "relevant_passages": [{"path": "database-recovery.md", "start_line": 8, "end_line": 11}]
+    },
+    {
+      "id": "column-transition",
+      "query": "How can old and new application versions coexist while a database column is replaced?",
+      "relevant_passages": [{"path": "database-migrations.md", "start_line": 3, "end_line": 6}]
+    },
+    {
+      "id": "dropped-data",
+      "query": "Will returning to the previous app version recover data removed by a destructive migration?",
+      "relevant_passages": [{"path": "database-migrations.md", "start_line": 8, "end_line": 11}]
+    },
+    {
+      "id": "switch-traffic-back",
+      "query": "Where should traffic go if health checks fail after switching to a new release?",
+      "relevant_passages": [{"path": "deployment.md", "start_line": 3, "end_line": 6}]
+    },
+    {
+      "id": "small-release-trial",
+      "query": "How can I expose a new release to only a few users before expanding it?",
+      "relevant_passages": [{"path": "deployment.md", "start_line": 8, "end_line": 11}]
+    },
+    {
+      "id": "entry-lifetime",
+      "query": "Which setting limits how long a cached entry can remain reusable?",
+      "relevant_passages": [{"path": "cache-expiration.md", "start_line": 3, "end_line": 6}]
+    },
+    {
+      "id": "full-cache",
+      "query": "Why can a cached value disappear before its expiration when memory fills up?",
+      "relevant_passages": [{"path": "cache-expiration.md", "start_line": 8, "end_line": 11}]
+    },
+    {
+      "id": "remove-stale-value",
+      "query": "How do I remove an outdated cached value immediately after the source is updated?",
+      "relevant_passages": [{"path": "cache-invalidation.md", "start_line": 3, "end_line": 6}]
+    },
+    {
+      "id": "one-refresh",
+      "query": "How can many simultaneous cache misses avoid repeating the same expensive read?",
+      "relevant_passages": [{"path": "cache-invalidation.md", "start_line": 8, "end_line": 11}]
+    },
+    {
+      "id": "temporary-outage",
+      "query": "How should retries be spaced during a temporary downstream outage?",
+      "relevant_passages": [{"path": "queue-retries.md", "start_line": 3, "end_line": 6}]
+    },
+    {
+      "id": "poison-message",
+      "query": "Where should a message go after it repeatedly fails and all retry attempts are used?",
+      "relevant_passages": [{"path": "queue-retries.md", "start_line": 8, "end_line": 11}]
+    },
+    {
+      "id": "acknowledgment-crash",
+      "query": "Why is a message delivered again after a consumer crashes before acknowledging it?",
+      "relevant_passages": [{"path": "queue-delivery.md", "start_line": 3, "end_line": 6}]
+    },
+    {
+      "id": "avoid-double-effect",
+      "query": "How do I avoid doing the same job twice when a queue sends it again?",
+      "relevant_passages": [{"path": "queue-delivery.md", "start_line": 8, "end_line": 11}]
+    },
+    {
+      "id": "untrusted-payload",
+      "query": "Is decoding a token enough to trust the identity it claims?",
+      "relevant_passages": [{"path": "authentication.md", "start_line": 3, "end_line": 6}]
+    },
+    {
+      "id": "logout-token",
+      "query": "Can an access token still work after the browser session has ended?",
+      "relevant_passages": [{"path": "authentication.md", "start_line": 8, "end_line": 11}]
+    },
+    {
+      "id": "login-not-permission",
+      "query": "Does being logged in mean I can read any object whose identifier I know?",
+      "relevant_passages": [{"path": "authorization.md", "start_line": 3, "end_line": 6}]
+    },
+    {
+      "id": "narrow-service-role",
+      "query": "Should every service have administrative rights or only permissions needed for its work?",
+      "relevant_passages": [{"path": "authorization.md", "start_line": 8, "end_line": 11}]
+    },
+    {
+      "id": "replace-credential",
+      "query": "How can I replace an API credential without interrupting its consumers?",
+      "relevant_passages": [{"path": "secrets.md", "start_line": 3, "end_line": 6}]
+    },
+    {
+      "id": "sensitive-output",
+      "query": "How should passwords and access tokens be handled before writing diagnostic output?",
+      "relevant_passages": [{"path": "secrets.md", "start_line": 8, "end_line": 11}]
+    },
+    {
+      "id": "follow-request",
+      "query": "How can I follow one request through log entries from several services?",
+      "relevant_passages": [{"path": "observability.md", "start_line": 3, "end_line": 6}]
+    },
+    {
+      "id": "series-explosion",
+      "query": "Why should user identifiers not be used as metric labels?",
+      "relevant_passages": [{"path": "observability.md", "start_line": 8, "end_line": 11}]
+    },
+    {
+      "id": "alive-not-serving",
+      "query": "Which probe should keep a running instance out of traffic while it warms up?",
+      "relevant_passages": [{"path": "health-checks.md", "start_line": 3, "end_line": 6}]
+    },
+    {
+      "id": "stuck-process",
+      "query": "Which probe decides that a stuck process needs restarting?",
+      "relevant_passages": [{"path": "health-checks.md", "start_line": 8, "end_line": 11}]
+    },
+    {
+      "id": "allow-bursts",
+      "query": "How can a rate limiter allow short bursts while keeping a steady average request rate?",
+      "relevant_passages": [{"path": "rate-limits.md", "start_line": 3, "end_line": 6}]
+    },
+    {
+      "id": "server-says-wait",
+      "query": "What should a client do after receiving HTTP 429 and Retry-After?",
+      "relevant_passages": [{"path": "rate-limits.md", "start_line": 8, "end_line": 11}]
+    },
+    {
+      "id": "connect-or-read",
+      "query": "Which timeout covers connecting and which covers waiting for response data?",
+      "relevant_passages": [{"path": "network-timeouts.md", "start_line": 3, "end_line": 6}]
+    },
+    {
+      "id": "total-retry-budget",
+      "query": "How can retries stay within one total time budget instead of resetting it each attempt?",
+      "relevant_passages": [{"path": "network-timeouts.md", "start_line": 8, "end_line": 11}]
+    },
+    {
+      "id": "shifting-pages",
+      "query": "Why might paging by row number repeat or skip records while the data changes?",
+      "relevant_passages": [{"path": "pagination.md", "start_line": 3, "end_line": 6}]
+    },
+    {
+      "id": "stable-continuation",
+      "query": "How do I continue listing results after the last seen key when ordering keys tie?",
+      "relevant_passages": [{"path": "pagination.md", "start_line": 8, "end_line": 11}]
+    },
+    {
+      "id": "exact-lru",
+      "query": "LRU",
+      "relevant_passages": [{"path": "cache-expiration.md", "start_line": 8, "end_line": 11}]
+    },
+    {
+      "id": "exact-rpo-rto",
+      "query": "RPO RTO",
+      "relevant_passages": [{"path": "database-recovery.md", "start_line": 8, "end_line": 11}]
+    },
+    {
+      "id": "exact-single-flight",
+      "query": "single-flight",
+      "relevant_passages": [{"path": "cache-invalidation.md", "start_line": 8, "end_line": 11}]
+    },
+    {
+      "id": "exact-issuer-audience",
+      "query": "issuer audience",
+      "relevant_passages": [{"path": "authentication.md", "start_line": 3, "end_line": 6}]
+    },
+    {
+      "id": "exact-redaction",
+      "query": "redaction",
+      "relevant_passages": [{"path": "secrets.md", "start_line": 8, "end_line": 11}]
+    },
+    {
+      "id": "exact-keyset",
+      "query": "keyset pagination",
+      "relevant_passages": [{"path": "pagination.md", "start_line": 8, "end_line": 11}]
+    },
+    {
+      "id": "traffic-versus-data-recovery",
+      "query": "Which procedures distinguish reverting application traffic from recovering destructive schema changes?",
+      "relevant_passages": [
+        {"path": "deployment.md", "start_line": 3, "end_line": 6},
+        {"path": "database-migrations.md", "start_line": 8, "end_line": 11}
+      ]
+    },
+    {
+      "id": "duplicates-and-quarantine",
+      "query": "How do I both handle duplicate deliveries without repeating their effect and quarantine messages that keep failing?",
+      "relevant_passages": [
+        {"path": "queue-delivery.md", "start_line": 8, "end_line": 11},
+        {"path": "queue-retries.md", "start_line": 8, "end_line": 11}
+      ]
+    }
+  ]
+}

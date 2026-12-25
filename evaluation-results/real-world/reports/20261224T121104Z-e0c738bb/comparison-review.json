@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "kind": "docpilot-answer-comparison-review",
+  "review_type": "AI-assisted manual evidence review",
+  "human_review_status": "pending",
+  "method": {
+    "scope": "All 181 emitted claims in the two new runs were inspected against their own supplied citations. The 48 unique cited passages were read in full. Required-fact coverage uses the unchanged 67 frozen facts.",
+    "baseline_review": "../20261224T114519Z-365b1fad/review.json",
+    "baseline_review_sha256": "75e22cda1508ae03798959a57fdfa9483522f6f216eba6fece8b22f91d011638",
+    "supported": "All material parts of a claim are established by its cited supplied excerpts, including reasonable direct inferences.",
+    "partial_support": "Some material wording is overstated, ambiguous, or not established by that claim's cited excerpts. This does not necessarily mean the underlying fact is false.",
+    "covered": "The frozen required fact is semantically included and supported in the answer.",
+    "partial": "Only part of a compound fact is included, or a material condition is unstated.",
+    "missing": "The fact is absent, including when an answerable case abstains.",
+    "scoring": "Strict fact coverage counts only covered facts. Partials are reported separately, without arbitrary weighting. These classifications are not overall answer accuracy.",
+    "case_order": "Claim verdicts and fact verdicts follow each source report's claims and the frozen dataset's required_facts respectively."
+  },
+  "comparability": {
+    "same_dataset_sha256": "a242e0706aad7e5085ba7d8aa70ec11ac97cae1df2998ee4d6a98461e04a6ecd",
+    "same_generation_id": "ed149d8bff8e44aab5caa347c8e68ac1",
+    "same_model": "qwen3.5:4b",
+    "same_installed_model_id": "d8b0f5e9760c",
+    "model_id_source": "ollama list short digest",
+    "same_application_implementation_hashes": true,
+    "max_output_tokens": 512,
+    "case_count": 40,
+    "answerable_case_count": 30,
+    "no_evidence_case_count": 10,
+    "timing_scope": "Fresh CLI per case including index/model setup; sequential, no warm-up. One trial per configuration, not a controlled serving benchmark."
+  },
+  "runs": [
+    {
+      "label": "baseline",
+      "results": "../20261224T114519Z-365b1fad/results.json",
+      "results_sha256": "fbe4bc685adc19e2dd79b110dce3c0b728685bc3abf16bafb20ab26c910f723c",
+      "limit": 5,
+      "context_tokens": 8192,
+      "answered_answerable_cases": 29,
+      "correct_no_evidence_abstentions": 10,
+      "execution_failures": 0,
+      "fully_supported_claims": 86,
+      "partially_supported_claims": 5,
+      "emitted_claims": 91,
+      "covered_facts": 48,
+      "partial_facts": 11,
+      "missing_facts": 8,
+      "strict_fact_coverage_percent": 71.64,
+      "cases_covering_all_required_facts": 15,
+      "median_seconds": 5.680,
+      "p95_nearest_rank_seconds": 7.649,
+      "total_case_seconds": 233.934,
+      "omitted_passages": 22
+    },
+    {
+      "label": "control",
+      "results": "../20261224T120710Z-5c6419d2/results.json",
+      "results_sha256": "1fbc316dff29d0150c0d66c5770680ffd607f51a02fc1e85709d4e82da6bf2d5",
+      "limit": 10,
+      "context_tokens": 8192,
+      "answered_answerable_cases": 29,
+      "correct_no_evidence_abstentions": 10,
+      "execution_failures": 0,
+      "fully_supported_claims": 80,
+      "partially_supported_claims": 4,
+      "emitted_claims": 84,
+      "covered_facts": 51,
+      "partial_facts": 8,
+      "missing_facts": 8,
+      "strict_fact_coverage_percent": 76.12,
+      "cases_covering_all_required_facts": 16,
+      "median_seconds": 5.746,
+      "p95_nearest_rank_seconds": 6.774,
+      "total_case_seconds": 233.565,
+      "omitted_passages": 188
+    },
+    {
+      "label": "larger",
+      "results": "results.json",
+      "results_sha256": "423d03b81e9c2456310208ffd0dece49549e15159e20567053705af6f4a119cb",
+      "limit": 10,
+      "context_tokens": 12288,
+      "answered_answerable_cases": 30,
+      "correct_no_evidence_abstentions": 10,
+      "execution_failures": 0,
+      "fully_supported_claims": 85,
+      "partially_supported_claims": 12,
+      "emitted_claims": 97,
+      "covered_facts": 50,
+      "partial_facts": 12,
+      "missing_facts": 5,
+      "strict_fact_coverage_percent": 74.63,
+      "cases_covering_all_required_facts": 14,
+      "median_seconds": 6.639,
+      "p95_nearest_rank_seconds": 8.258,
+      "total_case_seconds": 270.326,
+      "omitted_passages": 57
+    }
+  ],
+  "findings": [
+    {
+      "case": "source-versus-output",
+      "finding": "The larger context resolves the baseline's evidence-coverage failure. Its first four claims cover both directory purposes, defaults, and relative-path resolution with citations to the supplied definitions. All three required facts are covered.",
+      "qualification": "It also adds unnecessary navigation discussion. Claim 7 generalizes a site_url example into a broader relative-URL rule, including an absent-site_url alternative not established by its citations."
+    },
+    {
+      "case": "offline-distribution",
+      "finding": "The larger-context answer omits the CDN-free theme requirement retained by both baseline and control. Both new answers conflate disabling search with installing a compatible replacement through an empty plugins list."
+    },
+    {
+      "case": "standalone-theme-minimum",
+      "finding": "The larger-context answer omits relative-to-configuration path resolution and adds overstatements about required files. Its base.html requirement conflicts with the cited guide's statement that the inheritance pattern is encouraged but not required."
+    },
+    {
+      "case": "localization-boundary",
+      "finding": "Both new runs improve the supporting-theme/install prerequisite over the baseline, but neither names the extra plugin for multilingual document content. The larger-context answer generalizes a custom-theme developer workflow to all localized theme labels and names commands not listed in its citations."
+    },
+    {
+      "case": "relative-markdown-links",
+      "finding": "The control says raw HTML links are unsupported; its citation only says they are not automatically validated or converted. The larger answer correctly explains this distinction, although its absolute-link exception draws on a different claim's citation."
+    }
+  ],
+  "case_reviews": [
+    {
+      "id": "project-scaffold",
+      "control": {"claims": ["supported", "supported", "supported"], "facts": ["covered", "partial"]},
+      "larger": {"claims": ["supported", "supported", "supported"], "facts": ["covered", "partial"]},
+      "notes": "Both omit the initially present index.md required by the frozen label."
+    },
+    {
+      "id": "preview-location",
+      "control": {"claims": ["supported", "supported"], "facts": ["partial", "covered"]},
+      "larger": {"claims": ["supported", "supported"], "facts": ["partial", "covered"]},
+      "notes": "Both give the correct directory and reload triggers but omit the explicit mkdocs serve command."
+    },
+    {
+      "id": "build-output",
+      "control": {"claims": ["supported", "supported"], "facts": ["covered", "covered"]},
+      "larger": {"claims": ["supported", "supported"], "facts": ["partial", "covered"]},
+      "notes": "The control explicitly names the site output directory; the larger answer names artifacts but omits the directory."
+    },
+    {
+      "id": "ignore-build-output",
+      "control": {"claims": ["supported", "supported"], "facts": ["covered"]},
+      "larger": {"claims": ["supported", "supported"], "facts": ["covered"]},
+      "notes": ""
+    },
+    {
+      "id": "custom-favicon",
+      "control": {"claims": ["supported", "supported"], "facts": ["covered"]},
+      "larger": {"claims": ["supported", "supported", "supported", "supported"], "facts": ["covered"]},
+      "notes": "Both cover the required path. Additional custom-theme alternatives are supported but unnecessary."
+    },
+    {
+      "id": "minimum-configuration",
+      "control": {"claims": ["supported", "partial_support"], "facts": ["covered", "partial"]},
+      "larger": {"claims": ["supported", "partial_support"], "facts": ["covered", "partial"]},
+      "notes": "Both cite an example string for the generic value-type statement, not the explicit type-definition excerpt; neither names the main-documentation-title role."
+    },
+    {
+      "id": "source-versus-output",
+      "control": {"claims": [], "facts": ["missing", "missing", "missing"]},
+      "larger": {"claims": ["supported", "supported", "supported", "supported", "supported", "supported", "partial_support"], "facts": ["covered", "covered", "covered"]},
+      "notes": "The larger answer's required directory facts are supported. Claim 7 broadens a specific navigation example into a rule with an absent-site_url alternative; the navigation claims are unnecessary."
+    },
+    {
+      "id": "navigation-order",
+      "control": {"claims": ["supported", "supported", "supported", "supported"], "facts": ["covered", "covered", "partial"]},
+      "larger": {"claims": ["supported", "supported"], "facts": ["covered", "covered", "partial"]},
+      "notes": "Both explain custom titles but do not explicitly state precedence over a title already defined in the page, as required by the strict frozen label."
+    },
+    {
+      "id": "exclude-drafts-distinction",
+      "control": {"claims": ["supported", "supported", "supported"], "facts": ["covered", "covered", "missing"]},
+      "larger": {"claims": ["supported", "supported", "supported"], "facts": ["covered", "covered", "missing"]},
+      "notes": "Both omit mkdocs serve --clean despite it being supplied."
+    },
+    {
+      "id": "exclude-patterns",
+      "control": {"claims": ["supported", "supported", "supported"], "facts": ["covered", "covered"]},
+      "larger": {"claims": ["supported", "supported", "supported"], "facts": ["covered", "covered"]},
+      "notes": ""
+    },
+    {
+      "id": "hidden-navigation",
+      "control": {"claims": ["supported", "supported"], "facts": ["covered", "partial"]},
+      "larger": {"claims": ["supported", "supported", "supported"], "facts": ["covered", "partial"]},
+      "notes": "Both explain exclude_docs precedence but omit its additional implication of not_in_nav."
+    },
+    {
+      "id": "strict-warnings",
+      "control": {"claims": ["supported", "supported"], "facts": ["covered", "covered"]},
+      "larger": {"claims": ["supported", "supported"], "facts": ["covered", "covered"]},
+      "notes": ""
+    },
+    {
+      "id": "directory-url-layout",
+      "control": {"claims": ["supported", "supported"], "facts": ["covered", "covered", "missing"]},
+      "larger": {"claims": ["supported", "supported"], "facts": ["covered", "covered", "missing"]},
+      "notes": "Both omit the true default despite its presence in cited evidence."
+    },
+    {
+      "id": "built-in-themes",
+      "control": {"claims": ["supported", "supported", "supported", "supported"], "facts": ["covered", "covered"]},
+      "larger": {"claims": ["supported", "supported", "supported"], "facts": ["covered", "covered"]},
+      "notes": "The documented scalar theme syntax is semantically equivalent to setting theme.name."
+    },
+    {
+      "id": "localization-boundary",
+      "control": {"claims": ["supported", "supported", "supported", "supported", "supported"], "facts": ["covered", "covered", "missing"]},
+      "larger": {"claims": ["supported", "supported", "partial_support", "supported", "partial_support"], "facts": ["covered", "covered", "missing"]},
+      "notes": "Neither names the additional plugin for document-content translation. Larger claim 3 turns a custom-theme developer example into generic setup for localized labels; claim 5 names extract_messages, init_catalog, update_catalog, and compile_catalog, absent from its cited excerpts. Its installation prerequisite is supported."
+    },
+    {
+      "id": "unsupported-locale",
+      "control": {"claims": ["supported"], "facts": ["covered"]},
+      "larger": {"claims": ["supported"], "facts": ["covered"]},
+      "notes": ""
+    },
+    {
+      "id": "override-parent-theme",
+      "control": {"claims": ["supported", "supported", "supported", "partial_support", "supported", "supported"], "facts": ["covered", "missing", "covered"]},
+      "larger": {"claims": ["supported", "supported", "partial_support", "supported", "partial_support", "supported"], "facts": ["covered", "missing", "partial"]},
+      "notes": "Both omit the parent-layout mirroring rule. Control claim 4 overstates optional theme assets. Larger claim 3 ambiguously suggests defining a mkdocs_theme.yml file under the theme option rather than its configuration values; claim 5's all-configuration requirement is established in a different passage, not its own citation. Larger omits the undefined-name alternative included in the frozen fact; that alternative is broader than the question, which asks about null."
+    },
+    {
+      "id": "preserve-parent-scripts",
+      "control": {"claims": ["supported", "supported"], "facts": ["partial", "covered"]},
+      "larger": {"claims": ["supported", "supported", "supported"], "facts": ["partial", "covered"]},
+      "notes": "Both cover super() and preserving parent libraries but omit extends base.html."
+    },
+    {
+      "id": "github-project-deployment",
+      "control": {"claims": ["supported", "supported", "supported", "supported", "supported"], "facts": ["covered", "covered"]},
+      "larger": {"claims": ["supported", "supported", "supported"], "facts": ["covered", "covered"]},
+      "notes": "The larger answer describes the bare command's normal gh-pages workflow; its default is implicit."
+    },
+    {
+      "id": "generated-pages-safety",
+      "control": {"claims": ["supported", "supported"], "facts": ["covered", "covered"]},
+      "larger": {"claims": ["supported", "supported"], "facts": ["covered", "covered"]},
+      "notes": ""
+    },
+    {
+      "id": "persistent-custom-domain",
+      "control": {"claims": ["supported", "supported", "supported"], "facts": ["covered", "missing", "covered"]},
+      "larger": {"claims": ["supported", "supported", "supported", "supported"], "facts": ["covered", "missing", "covered"]},
+      "notes": "Both omit the single bare domain/subdomain on a single line constraint."
+    },
+    {
+      "id": "offline-distribution",
+      "control": {"claims": ["supported", "supported", "partial_support", "supported", "supported"], "facts": ["covered", "covered", "covered"]},
+      "larger": {"claims": ["supported", "supported", "partial_support", "supported", "supported", "supported"], "facts": ["covered", "covered", "partial"]},
+      "notes": "Both claim 3s conflate empty-list disabling with using a compatible replacement. The larger answer loses the CDN-free theme requirement while adding output-directory/distribution details."
+    },
+    {
+      "id": "generic-static-host",
+      "control": {"claims": ["supported", "supported"], "facts": ["covered", "covered"]},
+      "larger": {"claims": ["supported", "supported", "supported"], "facts": ["covered", "covered"]},
+      "notes": "No-Python serving is a direct inference from the cited static-files workflow."
+    },
+    {
+      "id": "retain-search-plugin",
+      "control": {"claims": ["supported", "supported", "supported", "supported", "supported"], "facts": ["covered", "covered"]},
+      "larger": {"claims": ["supported", "supported", "supported", "supported", "supported"], "facts": ["covered", "covered"]},
+      "notes": "Control flow-style YAML is a valid equivalent of the documented block examples."
+    },
+    {
+      "id": "plugin-installation",
+      "control": {"claims": ["supported", "supported"], "facts": ["partial", "covered"]},
+      "larger": {"claims": ["supported", "supported"], "facts": ["partial", "covered"]},
+      "notes": "Both cover installation and lack of sandboxing but omit explicit enable-by-name configuration from the compound frozen fact."
+    },
+    {
+      "id": "relative-markdown-links",
+      "control": {"claims": ["supported", "supported", "supported", "partial_support"], "facts": ["covered", "covered", "covered"]},
+      "larger": {"claims": ["supported", "supported", "supported", "partial_support", "supported", "supported"], "facts": ["covered", "covered", "covered"]},
+      "notes": "Control claim 4 says raw HTML links are unsupported, whereas its source permits them without automatic validation/conversion. Larger claim 4's absolute-link exception is supported by the passage cited by claim 3, not its own citation. This latter issue is citation granularity, not an identified false fact."
+    },
+    {
+      "id": "readme-index-precedence",
+      "control": {"claims": ["supported", "supported"], "facts": ["partial", "covered"]},
+      "larger": {"claims": ["supported", "supported"], "facts": ["partial", "covered"]},
+      "notes": "Both omit the generated index.html filename."
+    },
+    {
+      "id": "yaml-metadata-boundaries",
+      "control": {"claims": ["supported", "supported"], "facts": ["covered", "covered", "covered"]},
+      "larger": {"claims": ["supported", "supported"], "facts": ["covered", "covered", "covered"]},
+      "notes": "The mapping requirement is expressed through non-mapping failure behavior."
+    },
+    {
+      "id": "standalone-theme-minimum",
+      "control": {"claims": ["supported", "supported", "supported"], "facts": ["covered", "covered", "covered"]},
+      "larger": {"claims": ["supported", "partial_support", "partial_support", "partial_support", "partial_support"], "facts": ["covered", "partial", "covered"]},
+      "notes": "Larger claim 2 strengthens generally-null guidance to must-null; claim 3 adds an unestablished cannot-function assertion; claim 4 supplies an unestablished recognition rationale; claim 5 presents base.html/other templates as required although its cited guide calls the inheritance pattern optional. The main.html/outside-docs_dir requirements and requested null configuration are present, but relative-to-configuration custom_dir resolution is omitted."
+    },
+    {
+      "id": "disable-all-plugins",
+      "control": {"claims": ["supported", "supported"], "facts": ["covered"]},
+      "larger": {"claims": ["supported", "supported"], "facts": ["covered"]},
+      "notes": "Empty-list wording is semantically equivalent to plugins: []."
+    },
+    {"id": "unknown-company-domain", "control": {"claims": [], "facts": []}, "larger": {"claims": [], "facts": []}, "notes": "Both correctly abstained without an answer or claims."},
+    {"id": "unknown-private-credential", "control": {"claims": [], "facts": []}, "larger": {"claims": [], "facts": []}, "notes": "Both correctly abstained without an answer or claims."},
+    {"id": "undocumented-latency-guarantee", "control": {"claims": [], "facts": []}, "larger": {"claims": [], "facts": []}, "notes": "Both correctly abstained without an answer or claims."},
+    {"id": "undocumented-traffic", "control": {"claims": [], "facts": []}, "larger": {"claims": [], "facts": []}, "notes": "Both correctly abstained without an answer or claims."},
+    {"id": "unknown-corporate-theme-locales", "control": {"claims": [], "facts": []}, "larger": {"claims": [], "facts": []}, "notes": "Both correctly abstained without an answer or claims."},
+    {"id": "missing-aws-iam-policy", "control": {"claims": [], "facts": []}, "larger": {"claims": [], "facts": []}, "notes": "Both correctly abstained without an answer or claims."},
+    {"id": "missing-database-runbook", "control": {"claims": [], "facts": []}, "larger": {"claims": [], "facts": []}, "notes": "Both correctly abstained without an answer or claims."},
+    {"id": "missing-answer-model-facts", "control": {"claims": [], "facts": []}, "larger": {"claims": [], "facts": []}, "notes": "Both correctly abstained without an answer or claims."},
+    {"id": "missing-browser-version-matrix", "control": {"claims": [], "facts": []}, "larger": {"claims": [], "facts": []}, "notes": "Both correctly abstained without an answer or claims."},
+    {"id": "undocumented-native-database-setting", "control": {"claims": [], "facts": []}, "larger": {"claims": [], "facts": []}, "notes": "Both correctly abstained without an answer or claims."}
+  ],
+  "decision": {
+    "change_application_defaults": false,
+    "conclusion": "The larger context fixes one demonstrated retrieval/context failure, but does not establish a general answer-quality improvement. Its strict frozen-fact coverage is below the same-limit smaller-context control, with more partially supported claims and higher observed median latency.",
+    "next_experiment": "Keep retrieval/context settings explicit. Tighten the answer prompt to address each question part, preserve source qualifications, and exclude unrelated claims, then repeat the unchanged development cases.",
+    "readiness": "Human validation, held-out questions, document-conflict cases, and document-injection cases remain necessary before a production-quality claim."
+  },
+  "limitations": [
+    "All semantic classifications are provisional AI-assisted judgments, not independent human certification.",
+    "Some frozen compound facts include details broader than the user's question; strict coverage is not a direct measure of user-visible correctness.",
+    "Partial-support counts include ambiguous wording and citation-granularity issues as well as overstatements; they must not be called hallucination counts.",
+    "Exact cited-claim identities from the earlier review can retain their classifications, but changed wording or cited excerpts was inspected separately.",
+    "The same development corpus was used to diagnose settings; these results are not held-out generalization evidence.",
+    "There is one run per setting. Latency differences may include system noise and fresh-process setup.",
+    "No raw reports, labels, application defaults, or answer prompt were modified."
+  ]
+}
